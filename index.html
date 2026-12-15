@@ -1,0 +1,990 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>車險互動說明</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* 面對面介紹版：固定明亮淺色，不跟隨裝置深色模式，確保當面給客人看時對比清楚 */
+:root{
+color-scheme:light;
+--bg:#e8eff7; --ink:#12233f; --muted:#3d5170; --card:#ffffff; --line:#c4d5e9;
+--navy:#174a8a; --navy-ink:#ffffff; --scene:#dcf0fd; --road:#93b8dc;
+--ok:#177245; --no:#b3352b;
+--c-must:#b3352b; --c-body:#1d5fa8; --c-theft:#6d4fa1; --c-liab:#0b6e5f; --c-other:#8f5c05;
+--chip:#ffffff; --shadow:0 2px 10px rgba(18,35,63,.10);
+--blk-soft:#eaf2fb; --blk-when:#e0edff; --blk-who:#ddf3e2;
+--blk-not:#fde6e1; --blk-fit:#fff1c9;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important}}
+body{
+margin:0; background:var(--bg); color:var(--ink);
+font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+font-size:17.5px; line-height:1.65;
+padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+}
+.wrap{max-width:920px;margin:0 auto;padding:0 16px 156px}
+
+/* ---------- 首屏：精簡介紹，第一屏直接進五大類清單 ---------- */
+.hero{background:var(--navy);color:var(--navy-ink);margin:14px -16px 0;padding:24px 22px 20px;border-radius:26px}
+.hero h1{margin:0 0 8px;font-size:clamp(26px,6vw,38px);font-weight:900;line-height:1.3}
+.hero p{margin:0;font-size:17.5px;line-height:1.7;max-width:36em}
+.hero .how{margin-top:14px;display:inline-block;background:#ffffff;color:var(--navy);
+border-radius:999px;padding:7px 16px;font-size:16px;font-weight:900}
+
+/* ---------- 分類跳轉（固定在上方） ---------- */
+nav.jump{position:sticky;top:0;z-index:20;background:var(--bg);margin:0 -16px;padding:12px 16px 10px;
+border-bottom:1.5px solid var(--line)}
+nav.jump ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+nav.jump a{display:flex;align-items:center;justify-content:center;gap:7px;min-height:54px;padding:9px 6px;border-radius:999px;
+background:var(--chip);border:2px solid var(--line);color:var(--ink);text-decoration:none;font-weight:900;font-size:18px;
+white-space:nowrap;box-shadow:var(--shadow)}
+nav.jump a i{width:11px;height:11px;border-radius:50%;background:var(--dot,#888);flex:none}
+nav.jump a.active{background:var(--dot);border-color:var(--dot);color:#fff}
+nav.jump a.active i{background:#fff}
+@media (max-width:560px){
+nav.jump{padding:10px 10px 8px}
+nav.jump ul{gap:5px}
+nav.jump a{font-size:16px;min-height:50px;padding:8px 2px;gap:0}
+nav.jump a i{display:none}
+}
+
+/* ---------- 分區 ---------- */
+section.cat{margin-top:28px;scroll-margin-top:calc(var(--nav-h,76px) + 12px)}
+.cat-head{display:flex;align-items:center;gap:12px;margin-bottom:8px;flex-wrap:wrap}
+.cat-head .sign{background:var(--cat);color:#fff;font-weight:900;font-size:22px;border-radius:12px;padding:8px 18px;line-height:1.35}
+.cat-head .count{background:var(--card);color:var(--ink);border:1.5px solid var(--line);
+border-radius:999px;padding:4px 14px;font-size:15px;font-weight:700}
+.cat-intro{margin:0 0 14px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;
+padding:13px 16px;color:var(--ink);font-size:17.5px;line-height:1.7}
+.sub-head{margin:22px 2px 10px;font-size:18px;font-weight:900;color:var(--cat)}
+
+/* 甲乙丙一眼比較 */
+.breadth{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow);margin-bottom:14px}
+.breadth h3{margin:0 0 12px;font-size:17.5px;font-weight:900;line-height:1.55}
+.breadth .row{display:grid;grid-template-columns:5.6em 1fr;gap:10px;align-items:center;margin:11px 0}
+.breadth .row b{font-size:16.5px}
+.breadth .bar{height:16px;border-radius:8px;background:#dbe8f5;overflow:hidden}
+.breadth .bar i{display:block;height:100%;border-radius:8px;background:var(--c-body)}
+.breadth .row small{grid-column:2;background:var(--blk-soft);border-radius:9px;padding:6px 10px;
+color:var(--ink);font-size:15px;line-height:1.55}
+
+/* ---------- 險種卡 ---------- */
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;box-shadow:var(--shadow);margin-bottom:12px;
+display:flex;align-items:stretch;overflow:hidden}
+.card.selected{border:2.5px solid var(--cat);background:#f4f9ff}
+.card>button.open-area{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;flex:1;min-width:0;
+min-height:88px;padding:16px;cursor:pointer;font:inherit;color:inherit;text-align:left}
+.card>button.open-area:focus-visible{outline:3px solid var(--cat);outline-offset:-3px}
+.card .dot{width:13px;height:13px;border-radius:50%;background:var(--cat);flex:none}
+.card .titles{flex:1;min-width:0}
+.card .name{font-size:20px;font-weight:900;line-height:1.4;white-space:normal;overflow-wrap:break-word}
+.code{font-size:13px;font-weight:700;color:var(--ink);background:var(--blk-soft);
+border:1px solid var(--line);border-radius:6px;padding:1px 7px;margin-left:7px;vertical-align:2px;white-space:nowrap}
+.card .one{display:block;background:var(--blk-soft);border-radius:10px;padding:8px 12px;
+font-size:16.5px;color:var(--ink);line-height:1.6;margin-top:8px}
+.picked{display:inline-block;font-size:13.5px;font-weight:900;color:#fff;background:var(--cat);
+border-radius:999px;padding:2px 11px;margin-left:8px;vertical-align:3px;white-space:nowrap}
+.picked[hidden]{display:none}
+
+.scene{background:var(--scene);border:1.5px solid #bcdcf5;border-radius:16px;padding:10px 8px 4px;margin-bottom:14px}
+.scene svg{display:block;width:100%;height:auto}
+figure.scene{margin-left:0;margin-right:0}
+
+/* 說明四段：每段自己的淺色底，標籤與內文都在色塊內 */
+dl.rows{margin:0;display:grid;gap:11px}
+dl.rows>div{display:grid;grid-template-columns:5.8em 1fr;gap:12px;align-items:start;
+border-radius:14px;padding:14px 16px}
+dl.rows>div.r-when{background:var(--blk-when)}
+dl.rows>div.r-who{background:var(--blk-who)}
+dl.rows>div.r-not{background:var(--blk-not)}
+dl.rows>div.r-fit{background:var(--blk-fit)}
+dl.rows dt{font-size:16px;font-weight:900;line-height:1.55;padding-top:1px}
+dl.rows dt.k-when{color:#174a8a}
+dl.rows dt.k-who{color:#0f5c34}
+dl.rows dt.k-not{color:#96281e}
+dl.rows dt.k-fit{color:#7a5205}
+dl.rows dd{margin:0;font-size:17.5px;line-height:1.7;color:var(--ink)}
+@media (max-width:420px){ dl.rows>div{grid-template-columns:5em 1fr;padding:13px 13px}}
+
+/* ---------- 說明彈窗／清單／推薦面板 ---------- */
+.overlay{position:fixed;inset:0;background:rgba(18,35,63,.48);z-index:50;display:none}
+.overlay.show{display:block}
+.modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:60;width:min(680px,calc(100vw - 28px));
+max-height:calc(100dvh - 40px);overflow-y:auto;background:#ffffff;color:var(--ink);border-radius:22px;
+padding:24px 22px calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:none;
+box-shadow:0 18px 50px rgba(18,35,63,.35)}
+.modal.show{display:block}
+.modal .m-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px}
+.modal h3{margin:0;flex:1;font-size:25px;font-weight:900;line-height:1.4}
+.modal .m-one{margin:0 0 14px;background:var(--blk-soft);border-radius:12px;padding:12px 15px;
+color:var(--ink);font-size:17.5px;line-height:1.65}
+.x-btn{flex:none;width:50px;height:50px;border-radius:50%;border:1.5px solid var(--line);background:var(--blk-soft);
+color:var(--ink);font-size:21px;cursor:pointer;line-height:1}
+
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#ffffff;color:var(--ink);
+border-radius:24px 24px 0 0;max-height:88dvh;overflow-y:auto;display:none;
+padding:22px 20px calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+box-shadow:0 -12px 40px rgba(18,35,63,.30)}
+.sheet.show{display:block}
+#sheet.show{display:flex;flex-direction:column;overflow:hidden}
+#sheet .check-scroll{overflow-y:auto;margin:4px -4px 0;padding:2px 4px 6px}
+@media (min-width:760px){
+.sheet{left:50%;right:auto;transform:translateX(-50%);width:620px}
+.sheet.combo-sheet{width:min(940px,calc(100vw - 40px))}
+}
+.sheet h3{margin:0;font-size:24px;font-weight:900;flex:1;line-height:1.4}
+.sheet .summary{display:flex;align-items:flex-start;gap:12px;background:var(--blk-soft);
+border-radius:14px;padding:13px 16px;margin-top:14px}
+.sheet .summary .sum-text{flex:1;min-width:0}
+.sheet .summary strong{font-size:17.5px;font-weight:900}
+.sheet .summary p{margin:3px 0 0;font-size:15px;line-height:1.65;color:var(--ink)}
+.sheet .summary .clear{flex:none;width:auto;min-height:48px;margin:0;padding:6px 14px;
+border:1.5px solid var(--line);border-radius:10px;background:#ffffff}
+.check-grp{margin-top:18px}
+.check-grp:first-child{margin-top:10px}
+.check-grp h4{position:sticky;top:0;z-index:1;margin:0 0 10px;background:#ffffff;
+padding:6px 0 8px;font-size:18px;font-weight:900;color:var(--gcat)}
+.check-grp h4 .hint{display:block;font-size:14px;font-weight:700;color:var(--muted);margin-top:2px}
+.check-item{display:flex;align-items:flex-start;gap:13px;background:#ffffff;
+border:1.5px solid var(--line);border-radius:14px;padding:13px 15px;margin-bottom:9px;cursor:pointer}
+.check-item.on{border:2.5px solid var(--cat);background:#f4f9ff;padding:12px 14px}
+.check-item input{flex:none;width:30px;height:30px;margin:3px 0 0;accent-color:var(--cat);cursor:pointer}
+.check-item .check-text{flex:1;min-width:0}
+.check-item .check-name{display:block;font-size:17.5px;font-weight:900;line-height:1.45}
+.check-item .check-one{display:block;background:var(--blk-soft);border-radius:9px;
+padding:6px 11px;font-size:15px;line-height:1.6;margin-top:7px}
+.sheet .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;
+background:#ffffff;padding:4px 0 2px}
+.sheet .actions button{min-height:58px;border-radius:14px;font:inherit;font-weight:900;font-size:17.5px;cursor:pointer}
+.btn-primary{background:var(--navy);color:#fff;border:2px solid var(--navy)}
+.btn-ghost{background:#ffffff;color:var(--navy);border:2.5px solid var(--navy)}
+.sheet .actions button:disabled{opacity:.38;cursor:not-allowed}
+.sheet .clear{width:100%;min-height:50px;margin-top:10px;border:none;background:transparent;color:var(--no);
+font:inherit;font-weight:900;font-size:16.5px;cursor:pointer}
+.sheet .clear:disabled{opacity:.38;cursor:not-allowed}
+
+/* ---------- 推薦組合（「不知道怎麼選？」面板內） ---------- */
+.combo-sheet .sub{background:var(--blk-soft);border-radius:12px;padding:11px 15px;
+margin:12px 0 16px;color:var(--ink);font-size:16px;line-height:1.65}
+.combo-grid{display:grid;gap:16px;padding-top:14px}
+@media (min-width:760px){.combo-grid{grid-template-columns:repeat(3,1fr);align-items:start}}
+.combo{background:#ffffff;border:2px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:18px;position:relative}
+.combo.hot{border:3px solid var(--navy);background:#f2f8ff}
+.combo .badge{position:absolute;top:-14px;right:16px;background:var(--no);color:#fff;font-weight:900;font-size:14.5px;
+border-radius:999px;padding:4px 15px;box-shadow:var(--shadow)}
+.combo h3{margin:0;font-size:22px;font-weight:900}
+.combo .tag{margin:9px 0 13px;background:var(--blk-soft);border-radius:10px;padding:8px 12px;
+color:var(--ink);font-size:15px;line-height:1.6}
+.combo ul{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:10px}
+.combo li{font-size:15.5px;line-height:1.5;padding-left:20px;position:relative}
+.combo li::before{content:"";position:absolute;left:2px;top:9px;width:8px;height:8px;border-radius:50%;background:var(--navy)}
+.combo li b{display:block;font-size:16px}
+.combo li span{display:block;background:var(--blk-soft);border-radius:8px;padding:5px 9px;
+color:var(--ink);font-size:14px;line-height:1.55;margin-top:4px}
+.combo button.apply{width:100%;min-height:56px;border-radius:14px;border:2.5px solid var(--navy);background:#ffffff;
+color:var(--navy);font:inherit;font-weight:900;font-size:17.5px;cursor:pointer}
+.combo.hot button.apply{background:var(--navy);color:#fff}
+.combo button.apply:active{transform:scale(.985)}
+
+/* ---------- 底部懸浮按鈕：推薦 ＋ 清單並排 ---------- */
+.bottombar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--navy);
+padding:12px 14px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.bottombar .in{max-width:920px;margin:0 auto;display:flex;gap:12px}
+.bottombar button{flex:1;min-height:60px;padding:10px 12px;border-radius:15px;border:none;
+font:inherit;font-weight:900;font-size:18px;cursor:pointer;line-height:1.35}
+.bottombar #openCombo{background:#ffffff;color:var(--navy)}
+.bottombar #openSheet{background:#ffb020;color:#3a2800}
+.bottombar button:active{transform:scale(.97)}
+@media (max-width:420px){.bottombar button{font-size:16.5px;padding:10px 8px}}
+
+.toast{position:fixed;left:50%;bottom:calc(108px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+transform:translateX(-50%) translateY(16px);z-index:80;background:var(--navy);color:#ffffff;
+padding:13px 22px;border-radius:999px;font-size:16px;font-weight:700;opacity:0;pointer-events:none;
+transition:opacity.25s,transform.25s;max-width:calc(100vw - 40px);text-align:center;
+box-shadow:0 8px 26px rgba(18,35,63,.35)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media print{ nav.jump,.bottombar{display:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="jump" aria-label="五大類快速跳轉">
+    <ul>
+      <li><a href="#cat-must" style="--dot:var(--c-must)"><i></i>強制險</a></li>
+      <li><a href="#cat-body" style="--dot:var(--c-body)"><i></i>車體險</a></li>
+      <li><a href="#cat-theft" style="--dot:var(--c-theft)"><i></i>竊盜險</a></li>
+      <li><a href="#cat-liab" style="--dot:var(--c-liab)"><i></i>責任險</a></li>
+      <li><a href="#cat-other" style="--dot:var(--c-other)"><i></i>其他險</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <h1>車險，我們一種一種看</h1>
+    <p>下面五大類、共 23 種險。點任一種，我講給你聽這個賠什麼、怎麼賠。</p>
+    <span class="how">點卡片看說明 · 想勾選點下面「勾選清單」</span>
+  </header>
+
+  <main id="app"></main>
+
+</div>
+
+<div class="overlay" id="overlay"></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"></div>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div style="display:flex;align-items:flex-start;gap:10px">
+    <h3 id="sheetTitle">勾選清單</h3>
+    <button class="x-btn" id="sheetClose" aria-label="關閉勾選清單">✕</button>
+  </div>
+  <div class="summary">
+    <div class="sum-text">
+      <strong id="summaryCount">已選 0 項</strong>
+      <p id="summaryText">還沒勾選，往下勾你想要的就好。</p>
+    </div>
+    <button class="clear" id="clearBtn">清空</button>
+  </div>
+  <div id="sheetBody" class="check-scroll"></div>
+  <div class="actions">
+    <button class="btn-ghost" id="copyBtn">複製清單</button>
+    <button class="btn-primary" id="shareBtn">分享清單</button>
+  </div>
+</div>
+
+<div class="bottombar">
+  <div class="in">
+    <button id="openCombo">不知道怎麼選？</button>
+    <button id="openSheet">勾選清單（已選 <span id="selCount">0</span> 項）</button>
+  </div>
+</div>
+
+<div class="sheet combo-sheet" id="comboSheet" role="dialog" aria-modal="true" aria-labelledby="comboTitle">
+<div style="display:flex;align-items:flex-start;gap:10px">
+<h3 id="comboTitle">不知道怎麼選？先看這三組</h3>
+<button class="x-btn" id="comboClose" aria-label="關閉推薦組合">✕</button>
+</div>
+<p class="sub">先選一組勾起來，不想要的到「勾選清單」裡拿掉、想加的再加就好。</p>
+<div class="combo-grid" id="comboGrid"></div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ================= SVG 情境圖零件 ================= */
+var INK = 'var(--ink)', MUT = 'var(--muted)', ROAD = 'var(--road)';
+var OK = 'var(--ok)', NO = 'var(--no)';
+
+function car(x,y,s,color,flip,damaged){
+  var f = flip ? ' scale(-1,1) translate(-132,0)' : '';
+  var dent = damaged ? '<path d="M118 26 l7 4 l-7 5" stroke="'+NO+'" stroke-width="3" fill="none" stroke-linecap="round"/>' : '';
+  return '<g transform="translate('+x+','+y+') scale('+s+')'+f+'">'
+    + '<path d="M6 44 L10 30 Q12 24 22 22 L40 8 Q45 4 54 4 L80 4 Q88 4 94 10 L106 20 L120 24 Q128 26 128 34 L128 44 Q128 48 123 48 L112 48 A13 13 0 0 0 86 48 L48 48 A13 13 0 0 0 22 48 L11 48 Q6 48 6 44 Z" fill="'+color+'"/>'
+    + '<path d="M46 11 L58 11 L58 21 L38 21 Z M64 11 L79 11 Q85 11 90 16 L97 21 L64 21 Z" fill="var(--scene)" opacity=".85"/>'
+    + '<circle cx="35" cy="48" r="10" fill="'+INK+'"/><circle cx="35" cy="48" r="4.5" fill="var(--scene)"/>'
+    + '<circle cx="99" cy="48" r="10" fill="'+INK+'"/><circle cx="99" cy="48" r="4.5" fill="var(--scene)"/>'
+    + dent + '</g>';
+}
+function person(x,y,s,color,hurt){
+  var arm = hurt
+    ? '<path d="M0 -26 L-13 -14 M0 -26 L12 -34" stroke="'+color+'" stroke-width="5" stroke-linecap="round"/>'
+      + '<path d="M-7 -44 L7 -52 M7 -44 L-7 -52" stroke="'+NO+'" stroke-width="3" stroke-linecap="round"/>'
+    : '<path d="M0 -26 L-11 -12 M0 -26 L11 -12" stroke="'+color+'" stroke-width="5" stroke-linecap="round"/>';
+  return '<g transform="translate('+x+','+y+') scale('+s+')">'
+    + '<circle cx="0" cy="-48" r="9" fill="'+color+'"/>' + arm
+    + '<path d="M0 -38 L0 -14 M0 -14 L-9 4 M0 -14 L9 4" stroke="'+color+'" stroke-width="6" stroke-linecap="round" fill="none"/></g>';
+}
+function badge(x,y,ok){
+  var c = ok ? OK : NO;
+  var mark = ok
+    ? '<path d="M-6 0 L-1.5 5 L7 -5" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+    : '<path d="M-5 -5 L5 5 M5 -5 L-5 5" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>';
+  return '<g transform="translate('+x+','+y+')"><circle r="13" fill="'+c+'" stroke="var(--card)" stroke-width="3"/>'+mark+'</g>';
+}
+function coin(x,y,r){
+  return '<g transform="translate('+x+','+y+')"><circle r="'+r+'" fill="#e8a93c" stroke="#b97e14" stroke-width="2"/>'
+    + '<text y="'+(r*0.38)+'" text-anchor="middle" font-size="'+(r*0.9)+'" font-weight="900" fill="#7a5205">$</text></g>';
+}
+function wall(x,y){
+  return '<g transform="translate('+x+','+y+')">'
+    + '<rect x="0" y="-64" width="34" height="64" rx="3" fill="'+MUT+'" opacity=".55"/>'
+    + '<path d="M0 -48 H34 M0 -32 H34 M0 -16 H34 M11 -64 V-48 M23 -48 V-32 M11 -32 V-16 M23 -16 V0" stroke="var(--scene)" stroke-width="2.5"/></g>';
+}
+function pole(x,y){
+  return '<g transform="translate('+x+','+y+')"><rect x="-4" y="-78" width="8" height="78" rx="3" fill="'+MUT+'"/>'
+    + '<circle cx="0" cy="-84" r="8" fill="#e8a93c"/></g>';
+}
+function road(y){
+  return '<line x1="8" y1="'+y+'" x2="312" y2="'+y+'" stroke="'+ROAD+'" stroke-width="4" stroke-linecap="round"/>'
+    + '<line x1="14" y1="'+(y+9)+'" x2="306" y2="'+(y+9)+'" stroke="'+ROAD+'" stroke-width="3" stroke-dasharray="16 12" stroke-linecap="round"/>';
+}
+function burst(x,y){
+  return '<g transform="translate('+x+','+y+')" stroke="#e8a93c" stroke-width="3.5" stroke-linecap="round">'
+    + '<path d="M0 -14 V-7 M10 -10 L5 -5 M14 0 H7 M10 10 L5 5 M0 14 V7 M-10 10 L-5 5 M-14 0 H-7 M-10 -10 L-5 -5"/></g>';
+}
+function shield(x,y,s,color){
+  return '<g transform="translate('+x+','+y+') scale('+s+')">'
+    + '<path d="M0 -26 L20 -18 V4 Q20 20 0 28 Q-20 20 -20 4 V-18 Z" fill="'+color+'"/>'
+    + '<path d="M-8 0 L-2 7 L10 -7" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>';
+}
+function clock(x,y,r){
+  return '<g transform="translate('+x+','+y+')"><circle r="'+r+'" fill="var(--card)" stroke="'+INK+'" stroke-width="3.5"/>'
+    + '<path d="M0 0 V'+(-r*0.62)+' M0 0 L'+(r*0.45)+' '+(r*0.3)+'" stroke="'+INK+'" stroke-width="3.5" stroke-linecap="round"/></g>';
+}
+function keyIcon(x,y,s,color){
+  return '<g transform="translate('+x+','+y+') scale('+s+')" stroke="'+color+'" stroke-width="5" fill="none" stroke-linecap="round">'
+    + '<circle cx="-14" cy="0" r="11"/><path d="M-4 7 L20 24 M12 17 L20 10 M18 22 L26 15"/></g>';
+}
+function label(x,y,text,color){
+  return '<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="13.5" font-weight="700" fill="'+(color||MUT)+'">'+text+'</text>';
+}
+
+/* 每種情境：一張圖講完 */
+function scene(kind, cat){
+  var C = 'var('+cat+')', inner = '';
+  switch(kind){
+    case 'must': /* 撞傷對方的人 */
+      inner = road(112) + car(28,58,.82,C) + burst(150,72) + person(196,112,1.05,INK,true)
+        + coin(258,52,17) + badge(258,96,true) + label(196,136,'對方受傷') + label(258,136,'強制險賠');
+      break;
+    case 'driverSingle': /* 自撞，駕駛受傷 */
+      inner = road(112) + car(52,58,.82,C,false,true) + burst(172,72) + wall(186,112)
+        + person(262,112,1.05,INK,true) + badge(262,42,true) + label(120,136,'自己撞牆') + label(262,136,'賠駕駛本人');
+      break;
+    case 'bodyWide': /* 甲式：碰撞＋刮傷都涵蓋方向 */
+      inner = road(112) + car(88,56,.95,C,false,true)
+        + '<path d="M70 66 l16 6 M66 78 l18 4" stroke="'+NO+'" stroke-width="3" stroke-linecap="round"/>'
+        + burst(228,66) + badge(70,34,true) + badge(252,34,true)
+        + label(70,136,'刮傷') + label(252,136,'碰撞') + label(160,136,'範圍最廣');
+      break;
+    case 'bodyMid': /* 乙式：碰撞賠、不明刮傷不賠 */
+      inner = road(112) + car(30,58,.8,C,false,true) + burst(148,70) + badge(84,36,true)
+        + '<line x1="160" y1="18" x2="160" y2="104" stroke="'+ROAD+'" stroke-width="2.5" stroke-dasharray="5 6"/>'
+        + car(190,58,.8,MUT) + '<path d="M206 70 l18 6 M202 82 l20 4" stroke="'+NO+'" stroke-width="3" stroke-linecap="round"/>'
+        + '<text x="262" y="52" font-size="20" font-weight="900" fill="'+MUT+'">?</text>'
+        + badge(262,92,false) + label(84,136,'碰撞有賠') + label(238,136,'不知道誰刮的：不賠');
+      break;
+    case 'carCar': /* 丙式：車碰車賠、自撞不賠 */
+      inner = road(112) + car(14,60,.72,C) + burst(118,76) + car(128,60,.72,MUT,true) + badge(80,34,true)
+        + '<line x1="206" y1="18" x2="206" y2="104" stroke="'+ROAD+'" stroke-width="2.5" stroke-dasharray="5 6"/>'
+        + car(214,64,.62,C,false,true) + wall(286,112) + badge(262,34,false)
+        + label(106,136,'車碰車：賠') + label(262,136,'自撞：不賠');
+      break;
+    case 'carCarCap': /* 限額車對車：有上限 */
+      inner = road(112) + car(24,58,.78,C) + burst(132,74) + car(142,58,.78,MUT,true)
+        + coin(262,44,16) + '<line x1="238" y1="72" x2="288" y2="72" stroke="'+NO+'" stroke-width="4" stroke-linecap="round"/>'
+        + label(262,94,'額度上限',NO) + label(140,136,'車碰車才賠，有上限');
+      break;
+    case 'theft':
+      inner = road(112)
+        + '<g opacity=".45">' + car(70,56,.95,'none') + '</g>'
+        + '<path d="M76 100 L82 72 Q84 64 96 62 L118 46 Q124 42 134 42 L164 42 Q174 42 182 50 L196 60 L212 64 Q222 66 222 76 L222 100" fill="none" stroke="'+C+'" stroke-width="3.5" stroke-dasharray="8 7" stroke-linejoin="round"/>'
+        + '<text x="150" y="86" text-anchor="middle" font-size="30" font-weight="900" fill="'+C+'">?</text>'
+        + keyIcon(262,52,1.1,C) + badge(262,98,true)
+        + label(150,136,'整台車不見了') + label(262,136,'賠車子的價值');
+      break;
+    case 'thirdHurt':
+      inner = road(112) + car(24,58,.82,C) + burst(146,72) + person(192,112,1.05,INK,true)
+        + coin(262,50,17) + '<path d="M236 84 Q252 96 268 84" stroke="'+OK+'" stroke-width="3.5" fill="none" stroke-linecap="round"/>'
+        + label(80,136,'你的車') + label(192,136,'對方受傷') + label(262,136,'賠對方');
+      break;
+    case 'thirdProp':
+      inner = road(112) + car(20,58,.8,C) + burst(132,74) + car(142,58,.8,MUT,true,true)
+        + coin(272,44,16) + label(72,136,'你的車') + label(196,136,'對方的車壞了') + label(272,136,'賠對方');
+      break;
+    case 'thirdHurtShield':
+      inner = road(112) + car(24,58,.82,C) + burst(146,72) + person(192,112,1.05,INK,true)
+        + shield(264,58,.95,C) + label(80,136,'你的車') + label(192,136,'對方受傷') + label(264,136,'賠對方');
+      break;
+    case 'thirdPropShield':
+      inner = road(112) + car(20,58,.8,C) + burst(132,74) + car(142,58,.8,MUT,true,true)
+        + shield(274,56,.9,C) + label(72,136,'你的車') + label(196,136,'對方財物受損') + label(274,136,'賠對方');
+      break;
+    case 'disability':
+      inner = road(112) + person(96,112,1.15,INK,true)
+        + '<path d="M150 62 h34 M167 45 v34" stroke="'+C+'" stroke-width="9" stroke-linecap="round"/>'
+        + coin(246,62,22) + label(96,136,'對方失能') + label(246,136,'再加一層賠');
+      break;
+    case 'consolation':
+      inner = road(112) + person(92,112,1.05,INK,true)
+        + '<g transform="translate(196,66)"><rect x="-34" y="-22" width="68" height="44" rx="6" fill="var(--card)" stroke="'+C+'" stroke-width="3.5"/>'
+        + '<path d="M-34 -18 L0 6 L34 -18" fill="none" stroke="'+C+'" stroke-width="3.5"/></g>'
+        + coin(196,108,13) + label(92,136,'去探望對方') + label(210,136,'慰問金有補貼');
+      break;
+    case 'driverHurt':
+      inner = road(112) + car(56,56,.95,C,false,true) + person(238,112,1.1,INK,true)
+        + badge(238,40,true) + label(120,136,'開車的人是你') + label(238,136,'賠駕駛本人');
+      break;
+    case 'passenger':
+      inner = road(112) + car(66,54,1.0,C,false,true)
+        + '<circle cx="128" cy="76" r="9" fill="'+INK+'"/><circle cx="162" cy="76" r="9" fill="'+INK+'"/>'
+        + person(258,112,1.05,INK,true) + badge(258,40,true)
+        + label(132,136,'車上載著家人朋友') + label(258,136,'賠乘客');
+      break;
+    case 'excess':
+      inner = road(112)
+        + '<rect x="66" y="88" width="120" height="22" rx="6" fill="'+MUT+'" opacity=".6"/>'
+        + '<rect x="66" y="60" width="120" height="22" rx="6" fill="'+C+'"/>'
+        + '<rect x="66" y="32" width="120" height="22" rx="6" fill="'+C+'" opacity=".45"/>'
+        + '<path d="M212 100 V40 M200 54 L212 38 L224 54" stroke="'+OK+'" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+        + coin(262,66,18)
+        + label(126,136,'主約賠不夠，超額接手往上賠');
+      break;
+    case 'lawyer':
+      inner = road(112)
+        + '<g transform="translate(130,66)" stroke="'+C+'" stroke-width="4" stroke-linecap="round">'
+        + '<path d="M0 -44 V34 M-40 -32 H40"/><circle cx="0" cy="-48" r="5" fill="'+C+'"/>'
+        + '<path d="M-40 -32 L-54 -6 M-40 -32 L-26 -6 M40 -32 L26 -6 M40 -32 L54 -6" stroke-width="3"/>'
+        + '<path d="M-58 -6 A18 10 0 0 0 -22 -6 Z M22 -6 A18 10 0 0 0 58 -6 Z" fill="'+C+'" stroke="none"/>'
+        + '<path d="M-20 40 H20" stroke-width="6"/></g>'
+        + coin(246,62,18) + label(130,136,'事故鬧上法院') + label(246,136,'補貼律師費');
+      break;
+    case 'extraCost':
+      inner = road(112)
+        + '<g transform="translate(120,64)"><rect x="-30" y="-42" width="60" height="84" rx="5" fill="var(--card)" stroke="'+C+'" stroke-width="3.5"/>'
+        + '<path d="M-18 -24 H18 M-18 -8 H18 M-18 8 H6" stroke="'+MUT+'" stroke-width="4" stroke-linecap="round"/>'
+        + '<path d="M-30 42 l8 -7 l7 7 l8 -7 l7 7 l8 -7 l7 7 l8 -7 l7 7" fill="none" stroke="'+C+'" stroke-width="3"/></g>'
+        + coin(216,52,16) + coin(248,84,13)
+        + label(120,136,'事故後的額外費用') + label(238,136,'有補貼');
+      break;
+    case 'delay':
+      inner = road(112) + car(16,62,.68,C) + burst(108,78) + car(116,62,.68,MUT,true)
+        + clock(258,60,26) + label(110,136,'車碰車') + label(258,136,'行程被耽誤');
+      break;
+    case 'rental':
+      inner = road(112) + car(30,60,.78,MUT,false,true)
+        + '<path d="M150 74 H196 M184 62 L198 74 L184 86" stroke="'+C+'" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+        + car(206,60,.78,C) + keyIcon(258,34,.85,C)
+        + label(82,136,'你的車送修') + label(258,136,'補貼代步車');
+      break;
+    case 'tow':
+      inner = road(112)
+        + '<g transform="translate(28,52)"><path d="M4 52 L4 22 Q4 16 12 16 L34 16 L46 30 L96 30 L96 52" fill="'+C+'"/>'
+        + '<path d="M14 22 L30 22 L40 30 L14 30 Z" fill="var(--scene)"/>'
+        + '<path d="M96 30 L126 6" stroke="'+INK+'" stroke-width="5" stroke-linecap="round"/>'
+        + '<path d="M126 6 V26" stroke="'+INK+'" stroke-width="3.5"/><circle cx="126" cy="31" r="5" fill="none" stroke="'+INK+'" stroke-width="3.5"/>'
+        + '<circle cx="26" cy="54" r="10" fill="'+INK+'"/><circle cx="76" cy="54" r="10" fill="'+INK+'"/></g>'
+        + car(196,66,.72,MUT,false,true)
+        + label(90,136,'拖吊車來救援') + label(244,136,'你的車動不了');
+      break;
+    case 'luxury':
+      inner = road(112) + car(66,54,1.05,C)
+        + '<path d="M96 30 l4 9 l10 1 l-7 7 l2 10 l-9 -5 l-9 5 l2 -10 l-7 -7 l10 -1 Z" fill="#e8a93c"/>'
+        + '<g transform="translate(252,52) rotate(18)"><rect x="-26" y="-14" width="52" height="28" rx="6" fill="#e8a93c"/>'
+        + '<circle cx="-17" cy="0" r="4" fill="var(--scene)"/>'
+        + '<text x="4" y="6" text-anchor="middle" font-size="15" font-weight="900" fill="#7a5205">$$$</text></g>'
+        + label(136,136,'高價車') + label(252,136,'另外約定');
+      break;
+    default:
+      inner = road(112) + car(94,56,.95,C);
+  }
+  return '<svg viewBox="0 0 320 146" role="img" aria-hidden="true" focusable="false">'+inner+'</svg>';
+}
+
+/* ================= 險種資料（白話版，待業務確認） ================= */
+var CATS = [
+ { id:'cat-must', name:'強制險', color:'--c-must',
+   intro:'法律規定<strong>一定要保</strong>，沒保不能上路。這一類只賠受傷的人，不賠車。',
+   items:[
+    { id:'must', name:'強制險', code:'', scene:'must',
+      one:'法律規定一定要保，撞傷人先賠對方',
+      when:'你開車撞到人，對方或車上乘客受傷、過世或失能的時候，這張先賠。',
+      who:'賠受傷的那個人。對方也好，你車上的乘客也好，都算。',
+      not:'車壞了不賠，你的車、對方的車都不賠。你自己開車受傷，這張也不賠。',
+      fit:'每台車都要保，沒保不能上路，這是基本的。' },
+    { id:'must-driver', name:'強制駕駛人傷害附加條款（單一事故）', code:'', scene:'driverSingle',
+      one:'自己撞到受傷，賠開車的你',
+      when:'你自己開車撞牆、翻車，沒有撞到別人，你受傷、過世或失能的時候賠。',
+      who:'賠開車的你本人。',
+      not:'車壞了不賠。跟別人的車撞在一起受傷，不是這一張賠的情況。',
+      fit:'常常自己開車的人。強制險本來不賠駕駛，這張就是補這一塊。' }
+   ]},
+ { id:'cat-body', name:'車體險', color:'--c-body',
+   intro:'這一類賠<strong>你自己的車</strong>。甲、乙、丙差在什麼情況才賠，先看下面這張圖。',
+   breadth:true,
+   items:[
+    { name:'甲式車體損失險－自用', code:'01', scene:'bodyWide',
+      one:'賠你自己的車，範圍最廣',
+      when:'你的車撞壞、被刮傷，或是其他事故弄壞的時候，甲式賠的情況最多，連不知道被誰刮的也算。',
+      who:'賠你修車的錢。',
+      not:'自己故意弄壞的不賠。車被偷走也不是這一張，那是竊盜險。',
+      fit:'新車、車價比較高的，或是很在意車子被刮傷的人。' },
+    { name:'乙式車體損失險－自用', code:'05', scene:'bodyMid',
+      one:'賠你自己的車，撞車有賠',
+      when:'你跟別人的車撞在一起，或是自己撞到東西，車壞了，這個賠你修車。',
+      who:'賠你修車的錢。',
+      not:'不知道被誰刮的，不賠。車被偷走也不賠，那是竊盜險。',
+      fit:'想要車壞了有人賠，又覺得不用保到最滿的人。' },
+    { name:'丙式車體損失險－自用', code:'07', scene:'carCar',
+      one:'跟別人的車撞在一起，才賠你的車',
+      when:'你跟別人的車撞在一起，你的車壞了，這個賠你修車。',
+      who:'賠你修車的錢。',
+      not:'自己撞牆、撞柱子，不賠。不知道被誰刮的，也不賠。',
+      fit:'車開了幾年了，主要怕跟別人撞車時，修自己車要花一大筆的人。' },
+    { name:'限額車對車碰撞損失保險－自用', code:'0Z', scene:'carCarCap',
+      one:'跟別人的車撞在一起才賠，金額有上限',
+      when:'你跟別人的車撞在一起，你的車壞了，這個賠你修車，但最多賠到一個上限。',
+      who:'賠你修車的錢，賠到上限為止。',
+      not:'自己撞牆不賠。修車費超過上限的部分，要自己出。',
+      fit:'先有一層基本的車碰車保障就好的人。' }
+   ]},
+ { id:'cat-theft', name:'竊盜險', color:'--c-theft',
+   intro:'車<strong>整台被偷走</strong>，賠這一類。跟車體險不一樣，車體險是賠車壞掉。',
+   items:[
+    { name:'汽車竊盜損失險－自用', code:'11', scene:'theft',
+      one:'車整台被偷走、找不回來，賠你車子的價值',
+      when:'車被偷走，你有報案，過了一段時間還是找不回來，這個就賠。',
+      who:'賠你這台車的價值。',
+      not:'車裡的東西被拿走、輪胎或零件單獨被偷，不在這一張裡面。',
+      fit:'車常停在外面，或是車價比較高、怕整台被偷走的人。' }
+   ]},
+ { id:'cat-liab', name:'責任險', color:'--c-liab',
+   intro:'這一類記住一句話就好：<strong>賠的是對方，不是你自己。</strong>你撞到人、撞壞別人的東西，要賠給對方的錢，這一類幫你出。',
+   groups:[
+    { sub:'主約（先有主約，下面的附約才能加）', items:[
+      { name:'第三人責任險－傷害', code:'31', scene:'thirdHurt',
+        one:'撞傷對方的人，幫你賠對方',
+        when:'你開車撞傷別人，依法要賠對方的時候，這張幫你出這筆錢。',
+        who:'賠對方受傷的人。',
+        not:'你自己受傷不賠，你的車壞了也不賠。',
+        fit:'每個車主都建議要有。強制險賠的不夠的時候，就靠這一張往上補。' },
+      { name:'第三人責任險－財損', code:'32', scene:'thirdProp',
+        one:'撞壞對方的車或東西，幫你賠對方',
+        when:'你撞壞別人的車，或是撞壞店家的招牌、路邊的東西，要賠對方的時候，這張幫你出。',
+        who:'賠對方東西壞掉的損失。',
+        not:'你自己的車壞了不賠。對方的人受傷，是上面傷害那一張。',
+        fit:'怕不小心撞到貴的車，一賠就是一大筆的人。' },
+      { name:'第三人責任綜合險－體傷', code:'3R', scene:'thirdHurtShield',
+        one:'一樣是撞傷對方賠對方，賠法跟 31 不一樣',
+        when:'你開車撞傷別人，要賠對方的時候，這張幫你出。',
+        who:'賠對方受傷的人。跟 31 差在賠的方式，哪張適合你，我再跟你慢慢對。',
+        not:'你自己受傷不賠，你的車壞了也不賠。',
+        fit:'想先聽清楚兩種賠法差在哪，再決定選哪張的人。' },
+      { name:'第三人責任綜合險－財損', code:'3S', scene:'thirdPropShield',
+        one:'一樣是撞壞對方的東西賠對方，賠法跟 32 不一樣',
+        when:'你撞壞別人的車或東西，要賠對方的時候，這張幫你出。',
+        who:'賠對方東西壞掉的損失。跟 32 差在賠的方式，哪張適合你，我再跟你慢慢對。',
+        not:'你自己的車壞了不賠。對方的人受傷，是體傷那一張。',
+        fit:'想先聽清楚兩種賠法差在哪，再決定選哪張的人。' }
+    ]},
+    { sub:'附約（加在主約上面，補特定情況）', items:[
+      { name:'第三人失能增額附加條款', code:'3P', scene:'disability',
+        one:'對方傷到失能，再多賠一層',
+        when:'你撞傷對方，對方傷得很重、變成失能的時候，在原本要賠的之外，再多賠一筆。',
+        who:'賠對方失能的那個人。',
+        not:'一般受傷、沒有到失能的程度，這張不會賠。',
+        fit:'怕一次嚴重車禍，要賠的金額大到受不了的人。' },
+      { name:'第三人附加慰問金費用', code:'2A', scene:'consolation',
+        one:'去醫院探望對方、包慰問金，這筆錢有補貼',
+        when:'出了車禍，你去探望對方、包慰問金的時候，這張補貼你這筆花費。',
+        who:'補貼你付出去的慰問金。',
+        not:'這不是賠對方的醫藥費或修車費，那是主約在賠的。',
+        fit:'出事想好好跟對方處理、又不想全部自己出錢的人。' },
+      { name:'第三人附加駕駛人傷害險', code:'49', scene:'driverHurt',
+        one:'你自己開車受傷，賠你本人',
+        when:'你開車出車禍，自己受傷、過世或失能的時候，這張賠你。',
+        who:'賠開車的你本人。',
+        not:'車壞了不賠。車上乘客受傷，是下面乘客那一張。',
+        fit:'駕駛自己也想多一層保障的人。' },
+      { name:'第三人附加乘客傷害責任險', code:'5B', scene:'passenger',
+        one:'車上乘客受傷，賠乘客',
+        when:'你載家人朋友出門，出車禍乘客受傷、過世或失能的時候，這張賠乘客。',
+        who:'賠車上的乘客。',
+        not:'你自己開車受傷不賠，車壞了也不賠。',
+        fit:'常常載家人、朋友出門的人。' },
+      { name:'第三人超額附加條款－甲式', code:'29', scene:'excess',
+        one:'要賠對方的錢太多，主約不夠賠，這張接著賠',
+        when:'車禍很嚴重，要賠對方的錢超過主約能賠的額度，這張接手往上賠。',
+        who:'還是賠對方。',
+        not:'主約先賠，主約賠完不夠的部分才輪到這張。你自己的車壞了不賠。',
+        fit:'怕一次嚴重車禍，要賠的錢超過主約的人。' },
+      { name:'第三人超額附加條款－乙式', code:'30', scene:'excess',
+        one:'一樣是主約不夠賠時接著賠，範圍跟甲式不一樣',
+        when:'車禍很嚴重，要賠對方的錢超過主約能賠的額度，這張接手往上賠。',
+        who:'還是賠對方。跟甲式差在賠的範圍，哪張適合你，我再跟你慢慢對。',
+        not:'主約先賠，主約賠完不夠的部分才輪到這張。你自己的車壞了不賠。',
+        fit:'怕大車禍賠不完，想先聽甲式、乙式差在哪的人。' },
+      { name:'律師費用補償附加條款', code:'3Q', scene:'lawyer',
+        one:'車禍鬧上法院，補貼請律師的錢',
+        when:'車禍談不攏、鬧上法院，你要請律師的時候，這張補貼律師費。',
+        who:'補貼你請律師花的錢。',
+        not:'這不是賠給對方的錢，是幫你出律師費。',
+        fit:'怕出事要跑法院、自己處理不來的人。' }
+    ]}
+   ]},
+ { id:'cat-other', name:'其他險', color:'--c-other',
+   intro:'出車禍前後那些<strong>零碎的花費和麻煩</strong>，用這一類來補。',
+   items:[
+    { name:'額外費用補償保險', code:'0A', scene:'extraCost',
+      one:'車禍後多出來的必要花費，有補貼',
+      when:'出車禍之後，有些不得不花的錢，這張會補貼其中約定好的項目。',
+      who:'補貼你這些額外的花費。',
+      not:'不是每一筆花費都補，只有約定好的項目才算。',
+      fit:'不想車禍後一堆零碎費用都自己出的人。' },
+    { name:'車碰車延誤行程補償保險', code:'0B', scene:'delay',
+      one:'跟別人的車撞在一起，害你行程被耽誤，有補償',
+      when:'你跟別人的車撞在一起，處理事故害你原本的行程被耽誤，這張給你補償。',
+      who:'補償你行程被耽誤的損失。',
+      not:'自己撞牆、平常塞車，不在這一張裡面。',
+      fit:'行程排很滿、常常跑長途的人。' },
+    { name:'自用小汽車代車費用', code:'0K', scene:'rental',
+      one:'車送修沒車開，補貼你租車的錢',
+      when:'出車禍後車子送去修，這段時間你沒車開，這張補貼你租代步車的費用。',
+      who:'補貼你租車的錢。',
+      not:'不是直接借你一台車，是補貼租金。超過約定的天數和金額，要自己出。',
+      fit:'每天都要開車上班、沒車就很不方便的人。' },
+    { name:'道路救援險附加條款', code:'0W', scene:'tow',
+      one:'車拋錨或出車禍動不了，幫你叫拖吊',
+      when:'車子半路拋錨，或是出車禍開不動，需要拖吊的時候，這張幫你處理。',
+      who:'幫你安排拖吊救援，或是補貼這筆費用。',
+      not:'修車的錢不賠，這張只處理拖吊救援。',
+      fit:'常常跑長途、怕半路車子顧路的人。' },
+    { name:'車體損失保險高價車附加條款', code:'CA06', scene:'luxury',
+      one:'車價很高的車，車體保障另外約定',
+      when:'你的車車價很高，車子壞掉要修的時候，照這張另外約定的方式賠。',
+      who:'賠你修車的錢。',
+      not:'一般車價的車不用這一張，甲、乙、丙選一張就好。',
+      fit:'車價高、修一次就很貴的車主。' }
+   ]}
+];
+
+/* ================= 推薦組合（草案，之後依確認直接改這裡） =================
+items 填險種 id：強制險=must、強制駕駛人附加=must-driver，其餘用代碼（如 '05'、'31'）。 */
+var COMBOS = [
+{ name:'基本保障', tag:'先把一定要保的、和賠對方的基礎補起來',
+items:['must','31','32','49']},
+{ name:'推薦組合', tag:'你的車、對方、車上的人都顧到了', hot:true, badge:'最多人選',
+items:['must','05','31','32','29','49','5B']},
+{ name:'完整保障', tag:'能加的盡量加，出事前後都補齊',
+items:['must','must-driver','01','11','3R','3S','29','49','5B','3P','2A','3Q','0K','0W']}
+];
+
+/* 互斥群組：同一組同時只能選一種 */
+var EXCLUSIVE = [
+{ label:'車體險', ids:['01','05','07','0Z'],
+short:{ '01':'甲式','05':'乙式','07':'丙式','0Z':'限額車對車'}},
+{ label:'超額附加條款', ids:['29','30'],
+short:{ '29':'甲式','30':'乙式'}}
+];
+
+/* ================= 資料索引 ================= */
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+var ITEMS = {}; /* id -> {item, cat} */
+CATS.forEach(function(cat){
+var list = cat.items || cat.groups.reduce(function(a,g){ return a.concat(g.items);}, []);
+list.forEach(function(it){
+it.id = it.id || it.code;
+ITEMS[it.id] = { item:it, cat:cat};
+});
+});
+
+/* ================= 選購狀態 ================= */
+var selected = new Set();
+var toastTimer = null;
+function toast(msg){
+var t = document.getElementById('toast');
+t.textContent = msg;
+t.classList.add('show');
+clearTimeout(toastTimer);
+toastTimer = setTimeout(function(){ t.classList.remove('show');}, 2600);
+}
+
+function toggleSelect(id){
+if(selected.has(id)){
+selected.delete(id);
+} else {
+EXCLUSIVE.forEach(function(g){
+if(g.ids.indexOf(id) >= 0){
+g.ids.forEach(function(other){
+if(other!== id && selected.has(other)){
+selected.delete(other);
+toast(g.label + '只能選一種，已改為' + g.short[id]);
+}
+});
+}
+});
+selected.add(id);
+}
+updateUI();
+}
+
+function applyCombo(idx){
+var combo = COMBOS[idx];
+selected = new Set(combo.items);
+updateUI();
+closeAll();
+toast('已選「' + combo.name + '」共 ' + combo.items.length + ' 項，不想要的可以再拿掉');
+}
+
+function updateUI(){
+document.querySelectorAll('.card').forEach(function(card){
+var on = selected.has(card.dataset.id);
+card.classList.toggle('selected', on);
+var mark = card.querySelector('.picked');
+if(mark) mark.hidden = !on;
+});
+document.getElementById('selCount').textContent = selected.size;
+renderSheet();
+}
+
+/* ================= 推薦組合卡 ================= */
+document.getElementById('comboGrid').innerHTML = COMBOS.map(function(combo, i){
+var lis = combo.items.map(function(id){
+var it = ITEMS[id].item;
+return '<li><b>' + esc(it.name) + (it.code? '（' + esc(it.code) + '）': '') + '</b><span>' + esc(it.one) + '</span></li>';
+}).join('');
+return '<article class="combo' + (combo.hot? ' hot': '') + '">'
++ (combo.badge? '<span class="badge">' + esc(combo.badge) + '</span>': '')
++ '<h3>' + esc(combo.name) + '</h3><p class="tag">' + esc(combo.tag) + ' · 共 ' + combo.items.length + ' 項</p>'
++ '<ul>' + lis + '</ul>'
++ '<button type="button" class="apply" data-combo="' + i + '">一鍵選這組</button></article>';
+}).join('');
+document.querySelectorAll('button.apply').forEach(function(b){
+b.addEventListener('click', function(){ applyCombo(Number(b.dataset.combo));});
+});
+
+/* ================= 險種卡 ================= */
+function cardHTML(item, cat){
+return '<article class="card" data-id="' + item.id + '" style="--cat:var(' + cat.color + ')">'
++ '<button type="button" class="open-area" data-open="' + item.id + '" aria-haspopup="dialog">'
++ '<span class="dot" aria-hidden="true"></span>'
++ '<span class="titles"><span class="name">' + esc(item.name)
++ (item.code? '<span class="code">' + esc(item.code) + '</span>': '')
++ '<span class="picked" hidden>✓ 已勾選</span>'
++ '</span><span class="one" style="display:block">' + esc(item.one) + '</span></span>'
++ '</button>'
++ '</article>';
+}
+
+var BREADTH = '<div class="breadth"><h3>甲、乙、丙差在哪？條越長，賠的情況越多。這四種同時只能選一種。</h3>'
++ '<div class="row"><b>甲式</b><span class="bar"><i style="width:100%"></i></span><small>範圍最廣，連不知道被誰刮的也賠</small></div>'
++ '<div class="row"><b>乙式</b><span class="bar"><i style="width:72%"></i></span><small>撞車有賠，不知道被誰刮的不賠</small></div>'
++ '<div class="row"><b>丙式</b><span class="bar"><i style="width:42%"></i></span><small>只賠跟別人的車撞在一起，自己撞牆不賠</small></div>'
++ '<div class="row"><b>限額車對車</b><span class="bar"><i style="width:42%;opacity:.55"></i></span><small>跟丙式一樣只賠車碰車，但賠的金額有上限</small></div>'
++ '</div>';
+
+var html = '';
+CATS.forEach(function(cat){
+var total = cat.items? cat.items.length
+: cat.groups.reduce(function(n,g){ return n + g.items.length;}, 0);
+html += '<section class="cat" id="' + cat.id + '" style="--cat:var(' + cat.color + ')">'
++ '<div class="cat-head"><span class="sign">' + cat.name + '</span><span class="count">' + total + ' 種，點卡片看說明</span></div>'
++ '<p class="cat-intro">' + cat.intro + '</p>';
+if(cat.breadth) html += BREADTH;
+if(cat.items){
+html += cat.items.map(function(it){ return cardHTML(it, cat);}).join('');
+} else {
+cat.groups.forEach(function(g){
+html += '<h3 class="sub-head">' + esc(g.sub) + '</h3>'
++ g.items.map(function(it){ return cardHTML(it, cat);}).join('');
+});
+}
+html += '</section>';
+});
+document.getElementById('app').innerHTML = html;
+
+document.querySelectorAll('[data-open]').forEach(function(b){
+b.addEventListener('click', function(){ openModal(b.dataset.open);});
+});
+
+/* ================= 說明彈窗 ================= */
+var overlay = document.getElementById('overlay');
+var modal = document.getElementById('modal');
+var sheet = document.getElementById('sheet');
+var comboSheet = document.getElementById('comboSheet');
+
+function openModal(id){
+var rec = ITEMS[id], item = rec.item, cat = rec.cat;
+modal.style.setProperty('--cat', 'var(' + cat.color + ')');
+modal.innerHTML =
+'<div class="m-head"><h3 id="modalTitle">' + esc(item.name)
++ (item.code? ' <span class="code">' + esc(item.code) + '</span>': '')
++ '</h3><button class="x-btn" id="modalClose" aria-label="關閉說明">✕</button></div>'
++ '<p class="m-one">' + esc(item.one) + '</p>'
++ '<figure class="scene">' + scene(item.scene, cat.color) + '</figure>'
++ '<dl class="rows">'
++ '<div class="r-when"><dt class="k-when">什麼時候賠</dt><dd>' + esc(item.when) + '</dd></div>'
++ '<div class="r-who"><dt class="k-who">賠誰</dt><dd>' + esc(item.who) + '</dd></div>'
++ '<div class="r-not"><dt class="k-not">不賠什麼</dt><dd>' + esc(item.not) + '</dd></div>'
++ '<div class="r-fit"><dt class="k-fit">適合誰</dt><dd>' + esc(item.fit) + '</dd></div>'
++ '</dl>';
+overlay.classList.add('show');
+modal.classList.add('show');
+modal.scrollTop = 0;
+document.getElementById('modalClose').addEventListener('click', closeAll);
+updateUI();
+document.getElementById('modalClose').focus();
+}
+
+function closeAll(){
+overlay.classList.remove('show');
+modal.classList.remove('show');
+sheet.classList.remove('show');
+comboSheet.classList.remove('show');
+}
+document.getElementById('openCombo').addEventListener('click', function(){
+overlay.classList.add('show');
+comboSheet.classList.add('show');
+comboSheet.scrollTop = 0;
+document.getElementById('comboClose').focus();
+});
+document.getElementById('comboClose').addEventListener('click', closeAll);
+overlay.addEventListener('click', closeAll);
+document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeAll();});
+
+/* ================= 清單面板 ================= */
+function groupedSelected(){
+return CATS.map(function(cat){
+var list = cat.items || cat.groups.reduce(function(a,g){ return a.concat(g.items);}, []);
+return { cat:cat, items:list.filter(function(it){ return selected.has(it.id);})};
+}).filter(function(g){ return g.items.length;});
+}
+
+var CHECK_HINTS = {
+'cat-body':'甲式、乙式、丙式、限額車對車只能選一種',
+'cat-liab':'超額甲式、超額乙式只能選一種'
+};
+function renderSheet(){
+var body = document.getElementById('sheetBody');
+var names = [];
+CATS.forEach(function(cat){
+var list = cat.items || cat.groups.reduce(function(a,g){ return a.concat(g.items);}, []);
+list.forEach(function(it){ if(selected.has(it.id)) names.push(it.name);});
+});
+document.getElementById('summaryCount').textContent = '已選 ' + selected.size + ' 項';
+document.getElementById('summaryText').textContent = selected.size
+? names.join('、')
+: '還沒勾選，往下勾你想要的就好。';
+body.innerHTML = CATS.map(function(cat){
+var list = cat.items || cat.groups.reduce(function(a,g){ return a.concat(g.items);}, []);
+return '<div class="check-grp" style="--gcat:var(' + cat.color + ')"><h4>' + cat.name
++ (CHECK_HINTS[cat.id]? '<span class="hint">' + CHECK_HINTS[cat.id] + '</span>': '')
++ '</h4>'
++ list.map(function(it){
+var on = selected.has(it.id);
+return '<label class="check-item' + (on? ' on': '') + '" style="--cat:var(' + cat.color + ')">'
++ '<input type="checkbox" data-check="' + it.id + '" aria-label="勾選' + esc(it.name) + '"' + (on? ' checked': '') + '>'
++ '<span class="check-text"><span class="check-name">' + esc(it.name)
++ (it.code? '<span class="code">' + esc(it.code) + '</span>': '')
++ '</span><span class="check-one">' + esc(it.one) + '</span></span></label>';
+}).join('')
++ '</div>';
+}).join('');
+body.querySelectorAll('[data-check]').forEach(function(box){
+box.addEventListener('change', function(){ toggleSelect(box.dataset.check);});
+});
+var empty = !selected.size;
+document.getElementById('copyBtn').disabled = empty;
+document.getElementById('shareBtn').disabled = empty;
+document.getElementById('clearBtn').disabled = empty;
+}
+
+document.getElementById('openSheet').addEventListener('click', function(){
+renderSheet();
+overlay.classList.add('show');
+sheet.classList.add('show');
+document.getElementById('sheetClose').focus();
+});
+document.getElementById('sheetClose').addEventListener('click', closeAll);
+document.getElementById('clearBtn').addEventListener('click', function(){
+selected.clear();
+updateUI();
+toast('清單已清空');
+});
+
+function listText(){
+var lines = ['我的車險清單'];
+groupedSelected().forEach(function(g){
+lines.push('', '【' + g.cat.name + '】');
+g.items.forEach(function(it){
+lines.push('・' + it.name + (it.code? '（' + it.code + '）': ''));
+});
+});
+lines.push('', '以上是我勾選的車險清單，謝謝');
+return lines.join('\n');
+}
+
+function copyList(doneMsg){
+var text = listText();
+function fallback(){
+var ta = document.createElement('textarea');
+ta.value = text;
+ta.style.position = 'fixed'; ta.style.opacity = '0';
+document.body.appendChild(ta);
+ta.select();
+try { document.execCommand('copy'); toast(doneMsg);}
+catch(e){ toast('複製失敗，請長按清單文字手動複製');}
+document.body.removeChild(ta);
+}
+if(navigator.clipboard && navigator.clipboard.writeText){
+navigator.clipboard.writeText(text).then(function(){ toast(doneMsg);}, fallback);
+} else { fallback();}
+}
+
+document.getElementById('copyBtn').addEventListener('click', function(){
+copyList('清單已複製，貼給業務員即可');
+});
+document.getElementById('shareBtn').addEventListener('click', function(){
+var text = listText();
+if(navigator.share){
+navigator.share({ title:'我的車險清單', text:text}).catch(function(err){
+if(err && err.name!== 'AbortError') copyList('分享未完成，清單已改為複製');
+});
+} else {
+copyList('此裝置不支援分享，清單已複製，貼給業務員即可');
+}
+});
+
+/* ================= 上方分類列：點了直接跳，並標示目前在哪一類 ================= */
+var jumpNav = document.querySelector('nav.jump');
+var jumpLinks = Array.prototype.slice.call(jumpNav.querySelectorAll('a'));
+var catSections = jumpLinks.map(function(a){
+return document.getElementById(a.getAttribute('href').slice(1));
+});
+function navHeight(){ return jumpNav.getBoundingClientRect().height; }
+function setNavVar(){
+document.documentElement.style.setProperty('--nav-h', navHeight() + 'px');
+}
+function markActive(idx){
+jumpLinks.forEach(function(a, i){
+a.classList.toggle('active', i === idx);
+if(i === idx){ a.setAttribute('aria-current', 'true'); }
+else { a.removeAttribute('aria-current'); }
+});
+}
+function spyActive(){
+var line = navHeight() + 24;
+var idx = 0;
+catSections.forEach(function(sec, i){
+if(sec && sec.getBoundingClientRect().top <= line) idx = i;
+});
+markActive(idx);
+}
+jumpLinks.forEach(function(a, i){
+a.addEventListener('click', function(e){
+e.preventDefault();
+var sec = catSections[i];
+if(!sec) return;
+var y = sec.getBoundingClientRect().top + window.scrollY - navHeight() - 10;
+var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+window.scrollTo({ top: Math.max(y, 0), behavior: reduce? 'auto': 'smooth' });
+markActive(i);
+});
+});
+window.addEventListener('scroll', spyActive, { passive:true });
+window.addEventListener('resize', function(){ setNavVar(); spyActive(); });
+setNavVar();
+spyActive();
+
+updateUI();
+</script>
+</body>
+</html>
