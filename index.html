@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light" />
 <link rel="icon" href="data:," />
 <title>車險・旅平險互動說明</title>
-<script>(function(){try{var t=new URLSearchParams(location.search).get('tab');document.documentElement.setAttribute('data-tab',t==='car'?'car':'travel');}catch(e){document.documentElement.setAttribute('data-tab','travel');}})();</script>
+<script>(function(){try{var t=new URLSearchParams(location.search).get('tab');document.documentElement.setAttribute('data-tab',t==='travel'?'travel':'car');}catch(e){document.documentElement.setAttribute('data-tab','car');}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
@@ -451,11 +451,18 @@
   /* ---------- 車險＋旅平險綜合站 ---------- */
   .site-head{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);box-shadow:0 2px 12px rgba(11,70,120,.06)}
   .site-head .topnav{position:static;border-bottom:none;box-shadow:none;background:none}
-  .topic-switch{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-top:10px}
-  .topic-btn{border:2px solid var(--line);background:#fff;color:var(--ink-soft);border-radius:16px;padding:10px 8px;font-weight:900;font-size:21px;line-height:1.25}
-  .topic-btn small{display:block;font-size:13px;font-weight:700;margin-top:1px}
-  .topic-btn[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
-  .topic-btn[aria-pressed="true"] small{color:#d6e9fb}
+  .site-head .topnav .wrap{padding-right:58px}
+  /* 隱密切換：右上角低調小圖示，客人只看到自己需要的主題 */
+  .secret-switch{position:absolute;top:8px;right:8px;z-index:60}
+  .secret-btn{width:44px;height:44px;min-height:44px;padding:0;border:none;background:transparent;color:#c9ddef;font-size:19px;line-height:1;border-radius:12px}
+  .secret-btn:active,.secret-btn:focus-visible{color:var(--blue);background:var(--sky-2);outline:none}
+  .secret-menu{position:absolute;top:50px;right:0;width:176px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 34px rgba(11,70,120,.18);padding:6px}
+  .secret-menu[hidden]{display:none}
+  .secret-opt{display:flex;align-items:center;gap:8px;width:100%;min-height:48px;padding:10px 12px;border:none;background:transparent;border-radius:11px;color:var(--ink);font-weight:800;font-size:17px;text-align:left}
+  .secret-opt:active{background:var(--sky-2)}
+  .secret-opt .tick{flex:none;width:20px;color:var(--blue);font-weight:900}
+  .secret-opt[aria-checked="true"]{color:var(--blue-deep);background:var(--sky-2)}
+  .hero-card h1{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
   #navCar{display:none}
   html[data-tab="car"] #navCar{display:flex}
   html[data-tab="car"] #navTravel{display:none}
@@ -465,9 +472,9 @@
   .topnav a{flex:1 1 21%;font-size:14.5px;padding:6px 2px}
   #navTravel a{flex:1 1 30%}
   @media(min-width:760px){.topnav a{flex:1 1 auto;font-size:16px;padding:6px 4px}}
-  section{scroll-margin-top:176px}
-  h3[id]{scroll-margin-top:176px}
-  @media(min-width:760px){section,h3[id]{scroll-margin-top:148px}}
+  section{scroll-margin-top:122px}
+  h3[id]{scroll-margin-top:122px}
+  @media(min-width:760px){section,h3[id]{scroll-margin-top:72px}}
   .hero-kicker{font-size:15px;font-weight:900;letter-spacing:.14em;color:#cde7ff;margin-bottom:6px}
   .preview-zone{border:1px solid var(--line);background:#fff}
   .car-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
@@ -498,10 +505,11 @@
 <body>
 
 <header class="site-head">
-  <div class="wrap">
-    <div class="topic-switch" role="group" aria-label="主題切換">
-      <button type="button" class="topic-btn" id="tabCar" aria-pressed="false">車險<small>開車上路</small></button>
-      <button type="button" class="topic-btn" id="tabTravel" aria-pressed="true">旅平險<small>出國旅遊</small></button>
+  <div class="secret-switch" id="secretSwitch">
+    <button type="button" class="secret-btn" id="secretBtn" aria-label="切換主題" aria-haspopup="menu" aria-expanded="false">⇄</button>
+    <div class="secret-menu" id="secretMenu" role="menu" aria-label="切換主題" hidden>
+      <button type="button" class="secret-opt" id="menuCar" role="menuitemradio" aria-checked="true"><span class="tick" aria-hidden="true">✓</span>車險</button>
+      <button type="button" class="secret-opt" id="menuTravel" role="menuitemradio" aria-checked="false"><span class="tick" aria-hidden="true"></span>旅平險</button>
     </div>
   </div>
   <nav class="topnav" id="navCar" aria-label="車險分類">
@@ -1367,15 +1375,33 @@
 (function(){
   "use strict";
 
-  /* ---------- 車險／旅平險主題切換 ---------- */
-  var currentTopic = document.documentElement.getAttribute("data-tab") === "car" ? "car" : "travel";
-  var tabCarBtn = document.getElementById("tabCar");
-  var tabTravelBtn = document.getElementById("tabTravel");
+  /* ---------- 車險／旅平險隱密切換（右上角小圖示，或長按主標題） ---------- */
+  var currentTopic = document.documentElement.getAttribute("data-tab") === "travel" ? "travel" : "car";
+  var secretSwitch = document.getElementById("secretSwitch");
+  var secretBtn = document.getElementById("secretBtn");
+  var secretMenu = document.getElementById("secretMenu");
+  var menuCarBtn = document.getElementById("menuCar");
+  var menuTravelBtn = document.getElementById("menuTravel");
+  function syncMenu(){
+    menuCarBtn.setAttribute("aria-checked", currentTopic === "car" ? "true" : "false");
+    menuTravelBtn.setAttribute("aria-checked", currentTopic === "travel" ? "true" : "false");
+    menuCarBtn.querySelector(".tick").textContent = currentTopic === "car" ? "✓" : "";
+    menuTravelBtn.querySelector(".tick").textContent = currentTopic === "travel" ? "✓" : "";
+  }
+  function openMenu(){
+    syncMenu();
+    secretMenu.hidden = false;
+    secretBtn.setAttribute("aria-expanded", "true");
+  }
+  function closeMenu(){
+    secretMenu.hidden = true;
+    secretBtn.setAttribute("aria-expanded", "false");
+  }
   function applyTopic(topic, scrollTop){
     currentTopic = topic;
     document.documentElement.setAttribute("data-tab", topic);
-    tabCarBtn.setAttribute("aria-pressed", topic === "car" ? "true" : "false");
-    tabTravelBtn.setAttribute("aria-pressed", topic === "travel" ? "true" : "false");
+    syncMenu();
+    closeMenu();
     document.title = topic === "car" ? "車險，我們一種一種看" : "旅平險，先看懂再買";
     var sheetCar = document.getElementById("sheetCar");
     var sheetTravel = document.getElementById("sheetTravel");
@@ -1389,8 +1415,45 @@
     if(scrollTop) window.scrollTo(0, 0);
     if(scrollTop){ try{ history.replaceState(null, "", "?tab=" + topic); }catch(e){} }
   }
-  tabCarBtn.addEventListener("click", function(){ applyTopic("car", true); });
-  tabTravelBtn.addEventListener("click", function(){ applyTopic("travel", true); });
+  secretBtn.addEventListener("click", function(){
+    if(secretMenu.hidden){ openMenu(); } else { closeMenu(); }
+  });
+  menuCarBtn.addEventListener("click", function(){ applyTopic("car", true); });
+  menuTravelBtn.addEventListener("click", function(){ applyTopic("travel", true); });
+  var longPressOpened = false;
+  document.addEventListener("click", function(e){
+    /* 長按放開時的那一下 click 不要把剛開啟的選單關掉 */
+    if(longPressOpened){ longPressOpened = false; return; }
+    if(!secretMenu.hidden && !secretSwitch.contains(e.target)) closeMenu();
+  });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && !secretMenu.hidden){ closeMenu(); secretBtn.focus(); }
+  });
+  /* 備援：長按主標題 0.8 秒叫出同一個切換選單 */
+  document.querySelectorAll(".hero-card h1").forEach(function(title){
+    var pressTimer = null;
+    function cancelPress(){ if(pressTimer){ clearTimeout(pressTimer); pressTimer = null; } }
+    title.addEventListener("pointerdown", function(e){
+      if(e.button !== undefined && e.button !== 0) return;
+      cancelPress();
+      pressTimer = setTimeout(function(){
+        pressTimer = null;
+        longPressOpened = true;
+        if(navigator.vibrate) navigator.vibrate(10);
+        openMenu();
+      }, 800);
+    });
+    title.addEventListener("pointerup", function(){
+      cancelPress();
+      if(longPressOpened) setTimeout(function(){ longPressOpened = false; }, 400);
+    });
+    title.addEventListener("pointerleave", cancelPress);
+    title.addEventListener("pointercancel", function(){
+      cancelPress();
+      if(longPressOpened) setTimeout(function(){ longPressOpened = false; }, 400);
+    });
+    title.addEventListener("contextmenu", function(e){ e.preventDefault(); });
+  });
   applyTopic(currentTopic, false);
 
   /* ---------- 車險卡片明細彈窗 ---------- */
