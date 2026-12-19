@@ -43,6 +43,8 @@
     line-height:1.65;
     padding-bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   }
+  /* 彈窗開啟時鎖住背景捲動（JS 另設 top:-scrollY） */
+  body.scroll-locked{position:fixed;left:0;right:0;width:100%;overflow:hidden;overscroll-behavior:none}
   button{font:inherit;cursor:pointer;min-height:44px}
   h1,h2,h3{line-height:1.35;margin:0}
   p{margin:0}
@@ -340,12 +342,13 @@
     position:fixed;inset:0;z-index:70;
     background:rgba(16,42,66,.45);
     display:flex;align-items:flex-end;justify-content:center;
+    overscroll-behavior:contain;
   }
   .sheet-backdrop[hidden]{display:none}
   .sheet{
     background:#fff;width:100%;max-width:640px;
     border-radius:24px 24px 0 0;
-    max-height:86vh;overflow-y:auto;
+    max-height:86vh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
     padding:20px 20px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   }
   @media(min-width:760px){
@@ -456,7 +459,7 @@
   .secret-switch{position:absolute;top:8px;right:8px;z-index:60}
   .secret-btn{width:44px;height:44px;min-height:44px;padding:0;border:none;background:transparent;color:#c9ddef;font-size:19px;line-height:1;border-radius:12px}
   .secret-btn:active,.secret-btn:focus-visible{color:var(--blue);background:var(--sky-2);outline:none}
-  .secret-menu{position:absolute;top:50px;right:0;width:176px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 34px rgba(11,70,120,.18);padding:6px}
+  .secret-menu{position:absolute;top:50px;right:0;width:176px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 34px rgba(11,70,120,.18);padding:6px;overscroll-behavior:contain}
   .secret-menu[hidden]{display:none}
   .secret-opt{display:flex;align-items:center;gap:8px;width:100%;min-height:48px;padding:10px 12px;border:none;background:transparent;border-radius:11px;color:var(--ink);font-weight:800;font-size:17px;text-align:left}
   .secret-opt:active{background:var(--sky-2)}
@@ -544,6 +547,9 @@
   .car-panel .note{margin-top:10px}
   .car-panel .doc-group{padding:11px 14px}
   .car-panel .phone-card .num{font-size:26px}
+  /* 車險重要文字標記：金額藍字＋淺黃螢光、限制詞紅字＋底線，克制使用 */
+  .hl-num{color:var(--blue-deep);font-weight:900;white-space:nowrap;padding:0 1px;border-radius:2px;background:linear-gradient(transparent 58%,#ffe9a8 58%,#ffe9a8 94%,transparent 94%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+  .hl-warn{color:var(--coral);font-weight:900;text-decoration:underline;text-decoration-color:#efa08f;text-decoration-thickness:2px;text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -595,35 +601,35 @@
       <div class="sec-num">強</div>
       <div><h2>強制險</h2><p class="sub">每台車都要保，先打底。</p></div>
     </div>
-    <div class="car-grid"><button type="button" class="car-card" data-detail="強制險|必保"><span class="car-card-top"><span class="car-card-name">強制險</span><span class="car-code">必保</span></span><span class="car-card-one">賠對方和乘客路人，不賠自己和車</span></button><button type="button" class="car-card" data-detail="強制駕駛人傷害附加條款|單一事故"><span class="car-card-top"><span class="car-card-name">強制駕駛人傷害附加條款</span><span class="car-code">單一事故</span></span><span class="car-card-one">補強制險不賠的自己駕駛</span></button></div>
+    <div class="car-grid"><button type="button" class="car-card" data-detail="強制險|必保"><span class="car-card-top"><span class="car-card-name">強制險</span><span class="car-code">必保</span></span><span class="car-card-one">賠對方和乘客路人，<span class="hl-warn">不賠</span>自己和車</span></button><button type="button" class="car-card" data-detail="強制駕駛人傷害附加條款|單一事故"><span class="car-card-top"><span class="car-card-name">強制駕駛人傷害附加條款</span><span class="car-code">單一事故</span></span><span class="car-card-one">補強制險<span class="hl-warn">不賠</span>的自己駕駛</span></button></div>
   </section>
   <section id="car-body">
     <div class="sec-head">
       <div class="sec-num">車</div>
       <div><h2>車體險</h2><p class="sub">顧自己的車，四種同時只能選一種。</p></div>
     </div>
-    <div class="car-grid"><button type="button" class="car-card" data-detail="甲式車體險（自用）|01"><span class="car-card-top"><span class="car-card-name">甲式車體險（自用）</span><span class="car-code">01</span></span><span class="car-card-one">範圍最廣，不明原因的車損也含</span></button><button type="button" class="car-card" data-detail="乙式車體險（自用）|05"><span class="car-card-top"><span class="car-card-name">乙式車體險（自用）</span><span class="car-code">05</span></span><span class="car-card-one">自撞、跟車碰撞都顧到</span></button><button type="button" class="car-card" data-detail="丙式車體險（自用）|07"><span class="car-card-top"><span class="car-card-name">丙式車體險（自用）</span><span class="car-code">07</span></span><span class="car-card-one">只賠跟車輛碰撞</span></button><button type="button" class="car-card" data-detail="限額車對車（自用）|0Z"><span class="car-card-top"><span class="car-card-name">限額車對車（自用）</span><span class="car-code">0Z</span></span><span class="car-card-one">保額 1～20 萬，自負額 3,000</span></button></div>
+    <div class="car-grid"><button type="button" class="car-card" data-detail="甲式車體險（自用）|01"><span class="car-card-top"><span class="car-card-name">甲式車體險（自用）</span><span class="car-code">01</span></span><span class="car-card-one">範圍最廣，不明原因的車損也含</span></button><button type="button" class="car-card" data-detail="乙式車體險（自用）|05"><span class="car-card-top"><span class="car-card-name">乙式車體險（自用）</span><span class="car-code">05</span></span><span class="car-card-one">自撞、跟車碰撞都顧到</span></button><button type="button" class="car-card" data-detail="丙式車體險（自用）|07"><span class="car-card-top"><span class="car-card-name">丙式車體險（自用）</span><span class="car-code">07</span></span><span class="car-card-one"><span class="hl-warn">只賠</span>跟車輛碰撞</span></button><button type="button" class="car-card" data-detail="限額車對車（自用）|0Z"><span class="car-card-top"><span class="car-card-name">限額車對車（自用）</span><span class="car-code">0Z</span></span><span class="car-card-one">保額 <span class="hl-num">1～20 萬</span>，自負額 3,000</span></button></div>
   </section>
   <section id="car-theft">
     <div class="sec-head">
       <div class="sec-num">竊</div>
       <div><h2>竊盜險</h2><p class="sub">顧整台車被偷走的損失。</p></div>
     </div>
-    <div class="car-grid"><button type="button" class="car-card" data-detail="汽車竊盜損失險（自用）|11"><span class="car-card-top"><span class="car-card-name">汽車竊盜損失險（自用）</span><span class="car-code">11</span></span><span class="car-card-one">整車被偷被搶，自負額 10%</span></button></div>
+    <div class="car-grid"><button type="button" class="car-card" data-detail="汽車竊盜損失險（自用）|11"><span class="car-card-top"><span class="car-card-name">汽車竊盜損失險（自用）</span><span class="car-code">11</span></span><span class="car-card-one">整車被偷被搶，自負額 <span class="hl-num">10%</span></span></button></div>
   </section>
   <section id="car-liability">
     <div class="sec-head">
       <div class="sec-num">責</div>
       <div><h2>責任險</h2><p class="sub">賠對方，不是自己。</p></div>
     </div>
-    <div class="car-grid"><button type="button" class="car-card" data-detail="第三人責任傷害險|31"><span class="car-card-top"><span class="car-card-name">第三人責任傷害險</span><span class="car-code">31</span></span><span class="car-card-one">對方受傷的大筆賠償靠它</span></button><button type="button" class="car-card" data-detail="第三人責任財損險|32"><span class="car-card-top"><span class="car-card-name">第三人責任財損險</span><span class="car-code">32</span></span><span class="car-card-one">修對方的車靠它</span></button><button type="button" class="car-card" data-detail="綜合體傷責任險|3R"><span class="car-card-top"><span class="car-card-name">綜合體傷責任險</span><span class="car-code">3R</span></span><span class="car-card-one">把對方體傷保障合在一起看</span></button><button type="button" class="car-card" data-detail="綜合財損責任險|3S"><span class="car-card-top"><span class="car-card-name">綜合財損責任險</span><span class="car-code">3S</span></span><span class="car-card-one">把對方財損保障合在一起看</span></button><button type="button" class="car-card" data-detail="失能增額|3P"><span class="car-card-top"><span class="car-card-name">失能增額</span><span class="car-code">3P</span></span><span class="car-card-one">對方失能時再多補一筆</span></button><button type="button" class="car-card" data-detail="慰問金|2A"><span class="car-card-top"><span class="car-card-name">慰問金</span><span class="car-code">2A</span></span><span class="car-card-one">事故後探視慰問的費用</span></button><button type="button" class="car-card" data-detail="駕駛人傷害險|49"><span class="car-card-top"><span class="car-card-name">駕駛人傷害險</span><span class="car-code">49</span></span><span class="car-card-one">自己駕駛受傷有人顧</span></button><button type="button" class="car-card" data-detail="乘客傷害險|5B"><span class="car-card-top"><span class="car-card-name">乘客傷害險</span><span class="car-code">5B</span></span><span class="car-card-one">車上乘客受傷有人顧，10～600 萬</span></button><button type="button" class="car-card" data-detail="超額責任險甲式|29"><span class="car-card-top"><span class="car-card-name">超額責任險甲式</span><span class="car-code">29</span></span><span class="car-card-one">賠超過前面保額時最後接手</span></button><button type="button" class="car-card" data-detail="超額責任險乙式|30"><span class="car-card-top"><span class="car-card-name">超額責任險乙式</span><span class="car-code">30</span></span><span class="car-card-one">賠超過前面保額時最後接手</span></button><button type="button" class="car-card" data-detail="律師費用|3Q"><span class="car-card-top"><span class="car-card-name">律師費用</span><span class="car-code">3Q</span></span><span class="car-card-one">刑事訴訟律師費用，5～20 萬</span></button></div>
+    <div class="car-grid"><button type="button" class="car-card" data-detail="第三人責任傷害險|31"><span class="car-card-top"><span class="car-card-name">第三人責任傷害險</span><span class="car-code">31</span></span><span class="car-card-one">對方受傷的大筆賠償靠它</span></button><button type="button" class="car-card" data-detail="第三人責任財損險|32"><span class="car-card-top"><span class="car-card-name">第三人責任財損險</span><span class="car-code">32</span></span><span class="car-card-one">修對方的車靠它</span></button><button type="button" class="car-card" data-detail="綜合體傷責任險|3R"><span class="car-card-top"><span class="car-card-name">綜合體傷責任險</span><span class="car-code">3R</span></span><span class="car-card-one">把對方體傷保障合在一起看</span></button><button type="button" class="car-card" data-detail="綜合財損責任險|3S"><span class="car-card-top"><span class="car-card-name">綜合財損責任險</span><span class="car-code">3S</span></span><span class="car-card-one">把對方財損保障合在一起看</span></button><button type="button" class="car-card" data-detail="失能增額|3P"><span class="car-card-top"><span class="car-card-name">失能增額</span><span class="car-code">3P</span></span><span class="car-card-one">對方失能時再多補一筆</span></button><button type="button" class="car-card" data-detail="慰問金|2A"><span class="car-card-top"><span class="car-card-name">慰問金</span><span class="car-code">2A</span></span><span class="car-card-one">事故後探視慰問的費用</span></button><button type="button" class="car-card" data-detail="駕駛人傷害險|49"><span class="car-card-top"><span class="car-card-name">駕駛人傷害險</span><span class="car-code">49</span></span><span class="car-card-one">自己駕駛受傷有人顧</span></button><button type="button" class="car-card" data-detail="乘客傷害險|5B"><span class="car-card-top"><span class="car-card-name">乘客傷害險</span><span class="car-code">5B</span></span><span class="car-card-one">車上乘客受傷有人顧，<span class="hl-num">10～600 萬</span></span></button><button type="button" class="car-card" data-detail="超額責任險甲式|29"><span class="car-card-top"><span class="car-card-name">超額責任險甲式</span><span class="car-code">29</span></span><span class="car-card-one">賠超過前面保額時<span class="hl-warn">最後接手</span></span></button><button type="button" class="car-card" data-detail="超額責任險乙式|30"><span class="car-card-top"><span class="car-card-name">超額責任險乙式</span><span class="car-code">30</span></span><span class="car-card-one">賠超過前面保額時<span class="hl-warn">最後接手</span></span></button><button type="button" class="car-card" data-detail="律師費用|3Q"><span class="car-card-top"><span class="car-card-name">律師費用</span><span class="car-code">3Q</span></span><span class="car-card-one">刑事訴訟律師費用，<span class="hl-num">5～20 萬</span></span></button></div>
   </section>
   <section id="car-other">
     <div class="sec-head">
       <div class="sec-num">其</div>
       <div><h2>其他險</h2><p class="sub">事故後的小麻煩，一項一項補起來。</p></div>
     </div>
-    <div class="car-grid"><button type="button" class="car-card" data-detail="額外費用|0A"><span class="car-card-top"><span class="car-card-name">額外費用</span><span class="car-code">0A</span></span><span class="car-card-one">事故後多出來的花費補一點</span></button><button type="button" class="car-card" data-detail="車碰車延誤行程|0B"><span class="car-card-top"><span class="car-card-name">車碰車延誤行程</span><span class="car-code">0B</span></span><span class="car-card-one">跟車碰撞後行程被耽誤</span></button><button type="button" class="car-card" data-detail="代車費用|0K"><span class="car-card-top"><span class="car-card-name">代車費用</span><span class="car-code">0K</span></span><span class="car-card-one">車進廠維修，代步車費用</span></button><button type="button" class="car-card" data-detail="道路救援|0W"><span class="car-card-top"><span class="car-card-name">道路救援</span><span class="car-code">0W</span></span><span class="car-card-one">拖吊 30 公里免費，專線 0800-020-345</span></button><button type="button" class="car-card" data-detail="高價車附加|CA06"><span class="car-card-top"><span class="car-card-name">高價車附加</span><span class="car-code">CA06</span></span><span class="car-card-one">車價高的車，保障另外調整</span></button></div>
+    <div class="car-grid"><button type="button" class="car-card" data-detail="額外費用|0A"><span class="car-card-top"><span class="car-card-name">額外費用</span><span class="car-code">0A</span></span><span class="car-card-one">事故後多出來的花費補一點</span></button><button type="button" class="car-card" data-detail="車碰車延誤行程|0B"><span class="car-card-top"><span class="car-card-name">車碰車延誤行程</span><span class="car-code">0B</span></span><span class="car-card-one">跟車碰撞後行程被耽誤</span></button><button type="button" class="car-card" data-detail="代車費用|0K"><span class="car-card-top"><span class="car-card-name">代車費用</span><span class="car-code">0K</span></span><span class="car-card-one">車進廠維修，代步車費用</span></button><button type="button" class="car-card" data-detail="道路救援|0W"><span class="car-card-top"><span class="car-card-name">道路救援</span><span class="car-code">0W</span></span><span class="car-card-one">拖吊 30 公里免費，專線 <span class="hl-num">0800-020-345</span></span></button><button type="button" class="car-card" data-detail="高價車附加|CA06"><span class="car-card-top"><span class="car-card-name">高價車附加</span><span class="car-code">CA06</span></span><span class="car-card-one">車價高的車，保障另外調整</span></button></div>
   </section>
 </div>
 
@@ -1222,12 +1228,12 @@
 
     <h4 class="cp-title">常誤會的事</h4>
     <div class="cp-list">
-      <div class="cp-row"><div class="cp-main"><div class="cp-name">強制險不賠自己和車</div><p>只賠對方駕駛、雙方乘客和路人，不賠我方駕駛和雙方車輛財物。</p><p class="cp-fine">沒保罰 3,000～15,000 元，沒保又肇事罰 9,000～32,000 元，到期超過 6 個月沒續保可能被註銷牌照。</p></div><div class="cp-amt">20 萬／300 萬<small>每人傷害／死亡或失能</small></div></div>
-      <div class="cp-row"><div class="cp-main"><div class="cp-name">駕駛人傷害附加有兩種</div><p>掛在強制險底下，跟第三人責任險附加的駕駛人傷害險是不同商品。</p></div><div class="cp-amt">20 萬／300 萬<small>限車主本人：傷害／失能或死亡</small><span class="cp-amt2">20 萬／350 萬</span><small>車主及同意駕駛人：傷害／失能或死亡</small></div></div>
-      <div class="cp-row"><div class="cp-main"><div class="cp-name">丙式自撞不賠</div><p>丙式只賠跟車輛碰撞，甲式範圍最廣、乙式次之。</p></div><div class="cp-amt">1～20 萬<small>限額丙式保額，自負額 3,000</small></div></div>
-      <div class="cp-row"><div class="cp-main"><div class="cp-name">超額最後才啟動</div><p>要先有強制險和第三人責任險，賠償超過前面保額才接手。</p></div><div class="cp-amt">500～2,000 萬<small>超額甲式、乙式可選保額</small></div></div>
-      <div class="cp-row"><div class="cp-main"><div class="cp-name">竊盜先扣一成</div><p>車被偷不是全額賠，先扣自負額，剩下的才賠。</p></div><div class="cp-amt">自負額 10%<small>整車被偷被搶</small></div></div>
-      <div class="cp-row"><div class="cp-main"><div class="cp-name">道路救援先免費 30 公里</div><p>車拋錨打 0800-020-345，先拖到最近能修的地方。</p></div><div class="cp-amt">30 公里免費<small>24 小時一次，超過每公里 50 元</small></div></div>
+      <div class="cp-row"><div class="cp-main"><div class="cp-name">強制險不賠自己和車</div><p>只賠對方駕駛、雙方乘客和路人，<span class="hl-warn">不賠</span>我方駕駛和雙方車輛財物。</p><p class="cp-fine">沒保罰 <span class="hl-num">3,000～15,000 元</span>，沒保又肇事罰 <span class="hl-num">9,000～32,000 元</span>，到期超過 <span class="hl-num">6 個月</span>沒續保可能被註銷牌照。</p></div><div class="cp-amt">20 萬／300 萬<small>每人傷害／死亡或失能</small></div></div>
+      <div class="cp-row"><div class="cp-main"><div class="cp-name">駕駛人傷害附加有兩種</div><p>掛在強制險底下，跟第三人責任險附加的駕駛人傷害險是<span class="hl-warn">不同商品</span>。</p></div><div class="cp-amt">20 萬／300 萬<small>限車主本人：傷害／失能或死亡</small><span class="cp-amt2">20 萬／350 萬</span><small>車主及同意駕駛人：傷害／失能或死亡</small></div></div>
+      <div class="cp-row"><div class="cp-main"><div class="cp-name">丙式自撞不賠</div><p>丙式<span class="hl-warn">只賠</span>跟車輛碰撞，甲式範圍最廣、乙式次之。</p></div><div class="cp-amt">1～20 萬<small>限額丙式保額，自負額 3,000</small></div></div>
+      <div class="cp-row"><div class="cp-main"><div class="cp-name">超額最後才啟動</div><p><span class="hl-warn">要先有</span>強制險和第三人責任險，賠償超過前面保額<span class="hl-warn">才接手</span>。</p></div><div class="cp-amt">500～2,000 萬<small>超額甲式、乙式可選保額</small></div></div>
+      <div class="cp-row"><div class="cp-main"><div class="cp-name">竊盜先扣一成</div><p>車被偷<span class="hl-warn">不是全額賠</span>，<span class="hl-warn">先扣</span>自負額，剩下的才賠。</p></div><div class="cp-amt">自負額 10%<small>整車被偷被搶</small></div></div>
+      <div class="cp-row"><div class="cp-main"><div class="cp-name">道路救援先免費 30 公里</div><p>車拋錨打 <span class="hl-num">0800-020-345</span>，先拖到最近能修的地方。</p></div><div class="cp-amt">30 公里免費<small>24 小時一次，超過每公里 50 元</small></div></div>
     </div>
 
     <h4 class="cp-title">車體四式差在哪</h4>
@@ -1239,7 +1245,7 @@
             <td><span class="mark-yes">✓ 賠</span></td>
             <td><span class="mark-yes">✓ 賠</span></td>
             <td><span class="mark-yes">✓ 賠</span></td>
-            <td><span class="mark-yes">✓ 賠</span><span class="cell-note">保額 <b>1～20 萬</b>，自負額 3,000</span></td></tr>
+            <td><span class="mark-yes">✓ 賠</span><span class="cell-note">保額 <b>1～20 萬</b>，自負額 <span class="hl-num">3,000</span></span></td></tr>
           <tr><td class="no-label"><div class="item-name">自撞牆、撞柱子</div></td>
             <td><span class="mark-yes">✓ 賠</span></td>
             <td><span class="mark-yes">✓ 賠</span></td>
@@ -1253,7 +1259,7 @@
         </tbody>
       </table>
     </div>
-    <p class="note amber"><strong>同時只能選一種：</strong>勾選清單勾了新的，舊的自動取消。</p>
+    <p class="note amber"><strong class="hl-warn">同時只能選一種：</strong>勾選清單勾了新的，舊的自動取消。</p>
 
     <h4 class="cp-title">保額怎麼抓</h4>
     <div class="amount-rows">
@@ -1264,7 +1270,7 @@
       <div class="amount-row"><span class="k">超額責任<small>超過強制與第三人保額後啟動</small></span><span class="v">500～2,000 萬</span></div>
       <div class="amount-row"><span class="k">律師費用<small>刑事訴訟律師費用補償</small></span><span class="v">5～20 萬</span></div>
     </div>
-    <p class="note">強制險 20 萬／300 萬打底，第三人補對方的人和車，超額擋大筆，駕傷和乘客顧自己車上的人，車體和竊盜顧自己的車。</p>
+    <p class="note">強制險 <span class="hl-num">20 萬／300 萬</span>打底，第三人補對方的人和車，超額擋大筆，駕傷和乘客顧自己車上的人，車體和竊盜顧自己的車。</p>
 
     <h4 class="cp-title">事故情境對照</h4>
     <div class="table-card">
@@ -1291,9 +1297,9 @@
             <td><span class="mark-no">✕ 乙式</span><span class="mark-no">✕ 丙式</span></td></tr>
           <tr><td class="no-label"><div class="item-name">車被偷走</div></td>
             <td><span class="mark-yes">✓ 竊盜險</span></td>
-            <td><span class="cell-note">自負額 <b>10%</b> 先扣</span></td></tr>
+            <td><span class="cell-note">自負額 <b>10%</b> <span class="hl-warn">先扣</span></span></td></tr>
           <tr><td class="no-label"><div class="item-name">車拋錨，要拖吊</div></td>
-            <td><span class="mark-yes">✓ 道路救援</span><span class="cell-note"><b>30 公里免費</b>，超過每公里 50 元</span></td>
+            <td><span class="mark-yes">✓ 道路救援</span><span class="cell-note"><b>30 公里免費</b>，超過每公里 <span class="hl-num">50 元</span></span></td>
             <td><span class="cell-note">打 <b>0800-020-345</b></span></td></tr>
         </tbody>
       </table>
@@ -1307,7 +1313,7 @@
       <h3 id="claimTitle">出險了怎麼辦</h3>
       <button type="button" class="sheet-close" id="claimClose" aria-label="關閉">✕</button>
     </div>
-    <p class="note amber"><strong>先記三件事：</strong>有人受傷先報警叫救護車，現場先拍照，不要私下和解完才通知保險公司。</p>
+    <p class="note amber"><strong>先記三件事：</strong>有人受傷<span class="hl-warn">先報警</span>叫救護車，現場<span class="hl-warn">先拍照</span>，<span class="hl-warn">不要私下和解</span>完才通知保險公司。</p>
     <ol class="steps">
       <li><span class="n">1</span><p class="txt"><b>報案</b>：打電話或線上報案，先把事故登記下來。</p></li>
       <li><span class="n">2</span><p class="txt"><b>準備文件</b>：照下面清單，把文件備齊。</p></li>
@@ -1355,7 +1361,7 @@
       <button type="button" class="sheet-close" id="recClose" aria-label="關閉">✕</button>
     </div>
     <p class="hint">這是多數人會先顧好的基本組合，每一項一句理由。保額多少適合你，傳給我再幫你抓。</p>
-    <div style="margin-top:14px"><div class="rec-row"><div class="rec-name">強制險<span class="car-code">必保</span></div><p>每台車都要保，先打底，賠對方和乘客路人。</p></div><div class="rec-row"><div class="rec-name">乙式車體險（自用）<span class="car-code">05</span></div><p>自撞、跟車碰撞都顧到，自己的車有保障。</p></div><div class="rec-row"><div class="rec-name">第三人責任傷害險<span class="car-code">31</span></div><p>對方受傷的大筆賠償靠它，強制險額度不夠。</p></div><div class="rec-row"><div class="rec-name">第三人責任財損險<span class="car-code">32</span></div><p>修對方的車靠它，現在修車都不便宜。</p></div><div class="rec-row"><div class="rec-name">駕駛人傷害險<span class="car-code">49</span></div><p>強制險不賠自己駕駛，這項補上。</p></div><div class="rec-row"><div class="rec-name">乘客傷害險<span class="car-code">5B</span></div><p>車上載的家人朋友受傷，有人顧。</p></div><div class="rec-row"><div class="rec-name">超額責任險甲式<span class="car-code">29</span></div><p>賠超過前面保額時最後接手，擋大筆賠償。</p></div></div>
+    <div style="margin-top:14px"><div class="rec-row"><div class="rec-name">強制險<span class="car-code">必保</span></div><p>每台車都要保，先打底，賠對方和乘客路人。</p></div><div class="rec-row"><div class="rec-name">乙式車體險（自用）<span class="car-code">05</span></div><p>自撞、跟車碰撞都顧到，自己的車有保障。</p></div><div class="rec-row"><div class="rec-name">第三人責任傷害險<span class="car-code">31</span></div><p>對方受傷的大筆賠償靠它，強制險額度不夠。</p></div><div class="rec-row"><div class="rec-name">第三人責任財損險<span class="car-code">32</span></div><p>修對方的車靠它，現在修車都不便宜。</p></div><div class="rec-row"><div class="rec-name">駕駛人傷害險<span class="car-code">49</span></div><p>強制險不賠自己駕駛，這項補上。</p></div><div class="rec-row"><div class="rec-name">乘客傷害險<span class="car-code">5B</span></div><p>車上載的家人朋友受傷，有人顧。</p></div><div class="rec-row"><div class="rec-name">超額責任險甲式<span class="car-code">29</span></div><p>賠超過前面保額時<span class="hl-warn">最後接手</span>，擋大筆賠償。</p></div></div>
     <div class="sheet-actions" style="grid-template-columns:1fr">
       <button type="button" class="btn-primary" id="recApply">一鍵選這 7 項</button>
     </div>
@@ -1366,6 +1372,32 @@
 <script>
 (function(){
   "use strict";
+
+  /* ---------- 彈窗背景捲動鎖（iOS Safari 可靠版） ----------
+     任一彈窗／面板／選單開啟時鎖住背景：記錄 scrollY、body position:fixed
+     並 top:-scrollY、width:100%（.scroll-locked）；全部關閉後還原並捲回原位置。
+     用集合計數：推薦面板跳勾選清單、選單開著點卡片等交接不會提早解鎖，
+     也不會把已鎖住時的 scrollY（0）誤記成原位置。面板內捲動另加
+     overscroll-behavior:contain，捲到頂／底不帶動背景。 */
+  var openOverlays = new Set();
+  var lockedScrollY = 0;
+  function lockScroll(key){
+    if(openOverlays.has(key)) return;
+    openOverlays.add(key);
+    if(openOverlays.size > 1) return;
+    lockedScrollY = window.scrollY || document.documentElement.scrollTop || 0;
+    document.body.style.top = (-lockedScrollY) + "px";
+    document.body.classList.add("scroll-locked");
+  }
+  function unlockScroll(key){
+    if(!openOverlays.delete(key)) return;
+    if(openOverlays.size > 0) return;
+    document.body.classList.remove("scroll-locked");
+    document.body.style.top = "";
+    window.scrollTo(0, lockedScrollY);
+  }
+  function showOverlay(el){ el.hidden = false; lockScroll(el.id); }
+  function hideOverlay(el){ el.hidden = true; unlockScroll(el.id); }
 
   /* ---------- 車險／旅平險隱密切換（右上角小圖示，或長按主標題） ---------- */
   var currentTopic = document.documentElement.getAttribute("data-tab") === "travel" ? "travel" : "car";
@@ -1382,11 +1414,11 @@
   }
   function openMenu(){
     syncMenu();
-    secretMenu.hidden = false;
+    showOverlay(secretMenu);
     secretBtn.setAttribute("aria-expanded", "true");
   }
   function closeMenu(){
-    secretMenu.hidden = true;
+    hideOverlay(secretMenu);
     secretBtn.setAttribute("aria-expanded", "false");
   }
   function applyTopic(topic, scrollTop){
@@ -1419,7 +1451,7 @@
     if(!secretMenu.hidden && !secretSwitch.contains(e.target)) closeMenu();
   });
   document.addEventListener("keydown", function(e){
-    if(e.key === "Escape" && !secretMenu.hidden){ closeMenu(); secretBtn.focus(); }
+    if(e.key === "Escape" && !secretMenu.hidden){ closeMenu(); secretBtn.focus({preventScroll:true}); }
   });
   /* 備援：長按主標題 0.8 秒叫出同一個切換選單 */
   document.querySelectorAll(".hero-card h1").forEach(function(title){
@@ -1450,6 +1482,16 @@
 
   /* ---------- 車險卡片明細彈窗 ---------- */
   var carDetail = {"強制險|必保": {"name": "強制險", "code": "必保", "pos": "每台車都要保的基本保障，先把對方的人顧好。", "when": "事故造成對方駕駛、雙方乘客或路人受傷、失能或死亡時，每人傷害 20 萬、死亡或失能 300 萬。", "who": "對方駕駛、雙方乘客和路人。", "no": "不賠我方駕駛，也不賠雙方車輛和財物。", "fit": "每一台車都要有，沒保會被罰。"}, "強制駕駛人傷害附加條款|單一事故": {"name": "強制駕駛人傷害附加條款", "code": "單一事故", "pos": "掛在強制險底下的附加，專門補自己駕駛這一塊。", "when": "自己駕駛單一事故受傷、失能或死亡時，限車主本人傷害 20 萬／失能或死亡 300 萬，車主及同意駕駛人 20 萬／350 萬。", "who": "車主本人，或車主及經同意的駕駛人，看選哪一種。", "no": "不賠對方和車輛維修，跟第三人責任險附加的駕駛人傷害險是不同商品。", "fit": "常自己開車、想把自己也顧到的人。"}, "甲式車體險（自用）|01": {"name": "甲式車體險（自用）", "code": "01", "pos": "車體險範圍最廣，不明原因的車損也含。", "when": "自己的車因碰撞、傾覆、火災等受損時，連不明原因造成的車損也含。", "who": "賠自己的車維修。", "no": "不賠對方的人和車，那是責任險在管的。", "fit": "新車、車價高、停車環境複雜的人。"}, "乙式車體險（自用）|05": {"name": "乙式車體險（自用）", "code": "05", "pos": "範圍次廣，常見的車損狀況大多有顧到。", "when": "自己的車因碰撞、傾覆、火災、爆炸、拋擲物或墜落物受損時，自撞也算。", "who": "賠自己的車維修。", "no": "不明原因的刮傷、找不到人的車損不賠，那要甲式才有。", "fit": "想顧好自己的車、又不用買到最廣的人。"}, "丙式車體險（自用）|07": {"name": "丙式車體險（自用）", "code": "07", "pos": "只管跟別的車撞到的那一種狀況。", "when": "自己的車跟其他車輛碰撞受損時。", "who": "賠自己的車維修。", "no": "自撞不賠，對方肇事逃逸或無法確認對方車輛也不賠。", "fit": "車齡較高、主要擔心跟車碰撞的人。"}, "限額車對車（自用）|0Z": {"name": "限額車對車（自用）", "code": "0Z", "pos": "車對車碰撞的小額版本，保額自己選一格。", "when": "自己的車跟其他車輛碰撞受損時，保額 1～20 萬可選，自負額 3,000 元。", "who": "賠自己的車維修，先扣自負額 3,000 元。", "no": "自撞不賠，不明原因的車損也不賠。", "fit": "想用小額先把車對車碰撞顧起來的人。"}, "汽車竊盜損失險（自用）|11": {"name": "汽車竊盜損失險（自用）", "code": "11", "pos": "整台車被偷走或被搶走時，補車子的損失。", "when": "整車被竊或被搶找不回來時，先扣自負額 10%，剩下的才賠。", "who": "賠車主整車的損失。", "no": "車內物品被偷、零件被拆走不在這一項，也不是全額賠。", "fit": "停車地點比較不固定、擔心整車被偷的人。"}, "第三人責任傷害險|31": {"name": "第三人責任傷害險", "code": "31", "pos": "撞到對方、對方受傷時，主要的賠償來源。", "when": "事故造成對方受傷、失能或死亡需要賠償時，每人 150～1,000 萬、每一事故 300～2,000 萬可選。", "who": "賠對方的人。", "no": "不賠自己車上的駕駛和乘客，也不賠對方的車。", "fit": "每一台車都該加，強制險額度通常不夠。"}, "第三人責任財損險|32": {"name": "第三人責任財損險", "code": "32", "pos": "撞壞對方的車或財物時，賠對方的維修和損失。", "when": "事故造成對方車輛或財物損壞需要賠償時，保額 20～100 萬可選。", "who": "賠對方的車和財物。", "no": "不賠自己車的維修，也不賠對方受傷。", "fit": "每一台車都該加，現在修車都不便宜。"}, "綜合體傷責任險|3R": {"name": "綜合體傷責任險", "code": "3R", "pos": "把對方體傷責任保障合在一起的一種選法。", "when": "事故造成對方受傷、需要賠償體傷相關費用時。", "who": "賠對方的人。", "no": "不賠自己車上的人，也不賠車輛維修。", "fit": "想一次補齊對方體傷保障的人，勾選後我幫你對內容。"}, "綜合財損責任險|3S": {"name": "綜合財損責任險", "code": "3S", "pos": "把對方財損責任保障合在一起的一種選法。", "when": "事故造成對方車輛或財物損壞、需要賠償時。", "who": "賠對方的車和財物。", "no": "不賠自己車的維修，也不賠對方受傷。", "fit": "想一次補齊對方財損保障的人，勾選後我幫你對內容。"}, "失能增額|3P": {"name": "失能增額", "code": "3P", "pos": "對方傷到失能程度時，在原本賠償之外再增額。", "when": "事故造成對方失能、賠償金額拉高時，額外補一筆。", "who": "賠對方失能的賠償。", "no": "一般受傷沒有失能時，用不到這一項。", "fit": "擔心重大事故賠償不夠、想把失能這塊加強的人。"}, "慰問金|2A": {"name": "慰問金", "code": "2A", "pos": "事故後探視慰問對方或家屬的費用有人補。", "when": "事故後需要探視、慰問對方或家屬時。", "who": "補慰問相關的支出。", "no": "不是醫療費或修車費，那些看其他險種。", "fit": "想在事故後把禮數和心意也顧到的人。"}, "駕駛人傷害險|49": {"name": "駕駛人傷害險", "code": "49", "pos": "責任險裡少數顧自己人的，自己駕駛受傷時賠。", "when": "自己駕駛因事故受傷、失能或死亡時。", "who": "賠自己車的駕駛。", "no": "不賠乘客和車輛維修，乘客看乘客傷害險。", "fit": "常自己開車的人，強制險不賠駕駛，這項補上。"}, "乘客傷害險|5B": {"name": "乘客傷害險", "code": "5B", "pos": "自己車上的乘客受傷時，額外的一層保障。", "when": "自己車上的乘客因事故受傷、失能或死亡時，保額 10～600 萬可選。", "who": "賠自己車上的乘客。", "no": "不賠駕駛，也不賠對方。", "fit": "常載家人朋友的人。"}, "超額責任險甲式|29": {"name": "超額責任險甲式", "code": "29", "pos": "大筆賠償的最後一道，超過前面保額才啟動。", "when": "賠償超過強制險與第三人責任險保額時接手，保額 500～2,000 萬，要先有強制險和第三人責任險才能加。", "who": "賠對方超過前面保額的部分。", "no": "前面保額沒用完不會啟動，也不能單獨買。", "fit": "怕一次重大事故賠到傷筋動骨的人。"}, "超額責任險乙式|30": {"name": "超額責任險乙式", "code": "30", "pos": "大筆賠償的最後一道，超過前面保額才啟動。", "when": "賠償超過強制險與第三人責任險保額時接手，保額 500～2,000 萬，要先有強制險和第三人責任險才能加。", "who": "賠對方超過前面保額的部分。", "no": "前面保額沒用完不會啟動，也不能單獨買，甲式乙式同時只能選一種。", "fit": "怕一次重大事故賠到傷筋動骨的人。"}, "律師費用|3Q": {"name": "律師費用", "code": "3Q", "pos": "事故鬧到刑事訴訟時，律師費用有人補。", "when": "因事故涉及刑事訴訟、需要請律師時，保額 5～20 萬可選。", "who": "補律師費用的支出。", "no": "不賠對方的醫療或修車，那些看責任險其他項目。", "fit": "擔心事故後續處理、想先把法律費用顧好的人。"}, "額外費用|0A": {"name": "額外費用", "code": "0A", "pos": "事故後多出來的必要花費，補一部分回來。", "when": "發生事故、產生額外必要支出時。", "who": "補事故後的額外花費。", "no": "不是醫療或修車本身，那些看其他險種。", "fit": "想把事故後零零碎碎的支出也顧到的人。"}, "車碰車延誤行程|0B": {"name": "車碰車延誤行程", "code": "0B", "pos": "跟別的車碰撞、行程因此延誤時的一筆補償。", "when": "與車輛碰撞造成行程延誤時。", "who": "補行程延誤的損失。", "no": "自撞或車輛故障造成的延誤不在這一項。", "fit": "行程排得滿、怕碰撞耽誤事情的人。"}, "代車費用|0K": {"name": "代車費用", "code": "0K", "pos": "車進廠維修期間，代步車費用有人補。", "when": "車輛因事故維修、需要代步車的期間。", "who": "補代步車的租車費用。", "no": "平常沒事想租車不在這一項，要跟事故維修有關。", "fit": "每天要用車、沒車很不方便的人。"}, "道路救援|0W": {"name": "道路救援", "code": "0W", "pos": "車拋錨時打一通電話，先把車拖去能修的地方。", "when": "車輛故障拖吊 30 公里免費、24 小時一次，超過每公里 50 元，專線 0800-020-345。", "who": "補拖吊的費用和安排。", "no": "超過 30 公里的部分要自己付，每公里 50 元。", "fit": "常跑長途、車齡漸高的人。"}, "高價車附加|CA06": {"name": "高價車附加", "code": "CA06", "pos": "高價車的附加調整，讓保障跟車價對得起來。", "when": "高價車發生車損、需要用附加方式處理保障時。", "who": "賠自己的高價車相關損失。", "no": "一般車價的車用不到這一項。", "fit": "車價高、維修費也高的人，勾選後我幫你對內容。"}};
+  /* 說明彈窗標記：金額／百分比／公里／電話藍字螢光，限制詞紅字底線，每欄最多 3 處 */
+  function highlightCarText(text){
+    var count = 0;
+    var safe = String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    return safe.replace(/(0800-\d{3}-\d{3}|[\d,]+～[\d,]+ ?(?:萬|元|公里|%|個月)?|[\d,]+ ?(?:萬|元|%|公里)(?:／[\d,]+ ?(?:萬|元|%|公里))*|同時只能選一種|要先有|先扣|不賠|不能單獨買|不會啟動|沒保會被罰|只賠|才啟動)/g, function(m){
+      if(count >= 3) return m;
+      count++;
+      return '<span class="' + (/^[0-9]/.test(m) ? "hl-num" : "hl-warn") + '">' + m + "</span>";
+    });
+  }
   var detailBackdrop = document.getElementById("detailBackdrop");
   var detailClose = document.getElementById("detailClose");
   var lastCard = null;
@@ -1460,18 +1502,18 @@
       lastCard = card;
       document.getElementById("detailTitle").textContent = d.name;
       document.getElementById("detailCode").textContent = d.code;
-      document.getElementById("detailPos").textContent = d.pos;
-      document.getElementById("detailWhen").textContent = d.when;
-      document.getElementById("detailWho").textContent = d.who;
-      document.getElementById("detailNo").textContent = d.no;
-      document.getElementById("detailFit").textContent = d.fit;
-      detailBackdrop.hidden = false;
+      document.getElementById("detailPos").innerHTML = highlightCarText(d.pos);
+      document.getElementById("detailWhen").innerHTML = highlightCarText(d.when);
+      document.getElementById("detailWho").innerHTML = highlightCarText(d.who);
+      document.getElementById("detailNo").innerHTML = highlightCarText(d.no);
+      document.getElementById("detailFit").innerHTML = highlightCarText(d.fit);
+      showOverlay(detailBackdrop);
       detailClose.focus();
     });
   });
   function closeDetail(){
-    detailBackdrop.hidden = true;
-    if(lastCard) lastCard.focus();
+    hideOverlay(detailBackdrop);
+    if(lastCard) lastCard.focus({preventScroll:true});
   }
   detailClose.addEventListener("click", closeDetail);
   detailBackdrop.addEventListener("click", function(e){ if(e.target === detailBackdrop) closeDetail(); });
@@ -1493,10 +1535,10 @@
   var recBtn = document.getElementById("recBtn");
   recBtn.addEventListener("click", function(){
     document.getElementById("recMsg").textContent = "";
-    recBackdrop.hidden = false;
+    showOverlay(recBackdrop);
     recClose.focus();
   });
-  function closeRec(){ recBackdrop.hidden = true; recBtn.focus(); }
+  function closeRec(){ hideOverlay(recBackdrop); recBtn.focus({preventScroll:true}); }
   recClose.addEventListener("click", closeRec);
   recBackdrop.addEventListener("click", function(e){ if(e.target === recBackdrop) closeRec(); });
   document.getElementById("recApply").addEventListener("click", function(){
@@ -1506,7 +1548,7 @@
       else if(box.getAttribute("data-mutex")) box.checked = false;
     });
     if(typeof syncCount === "function") syncCount();
-    recBackdrop.hidden = true;
+    hideOverlay(recBackdrop);
     if(typeof openSheet === "function") openSheet();
   });
   document.addEventListener("keydown", function(e){
@@ -1523,8 +1565,8 @@
     var bd = document.getElementById(backdropId);
     var cl = document.getElementById(closeId);
     if(!btn || !bd || !cl) return;
-    btn.addEventListener("click", function(){ bd.hidden = false; cl.focus(); });
-    function close(){ bd.hidden = true; btn.focus(); }
+    btn.addEventListener("click", function(){ showOverlay(bd); cl.focus(); });
+    function close(){ hideOverlay(bd); btn.focus({preventScroll:true}); }
     cl.addEventListener("click", close);
     bd.addEventListener("click", function(e){ if(e.target === bd) close(); });
     document.addEventListener("keydown", function(e){
@@ -1662,14 +1704,14 @@
   syncCount();
 
   function openSheet(){
-    backdrop.hidden = false;
+    showOverlay(backdrop);
     msg.textContent = "";
     msg.className = "sheet-msg";
     closeBtn.focus();
   }
   function closeSheet(){
-    backdrop.hidden = true;
-    fab.focus();
+    hideOverlay(backdrop);
+    fab.focus({preventScroll:true});
   }
   fab.addEventListener("click", openSheet);
   closeBtn.addEventListener("click", closeSheet);
