@@ -860,7 +860,10 @@
   .quick-sub{color:var(--ink-soft);font-size:15px;font-weight:700;margin:8px 0 16px}
   .quick-table-wrap{background:#fff;border:1.5px solid #eadfc8;border-radius:18px;overflow:hidden}
   .quick-table{width:100%;border-collapse:collapse;table-layout:fixed}
-  .quick-table th,.quick-table td{padding:10px 4px;text-align:center;vertical-align:middle;border-top:1px solid #f0e7d3}
+  .quick-table th,.quick-table td{padding:10px 4px;text-align:center;vertical-align:middle;border-top:1px solid #f0e7d3;border-left:1px solid #e7dabf}
+  .quick-table th:first-child{border-left:none}
+  /* 車險表我方／對方之間的分群線，稍粗一點 */
+  #carQuickBackdrop .quick-table th:nth-child(5),#carQuickBackdrop .quick-table td:nth-child(5){border-left:2px solid #d8c49a}
   .quick-table thead th{border-top:none}
   .quick-table .q-rowname{text-align:left;font-weight:900;font-size:14.5px;line-height:1.35;padding-left:12px;padding-right:6px;color:var(--ink)}
   .quick-table .q-rowname small{display:block;font-weight:700;font-size:11.5px;color:var(--ink-soft);margin-top:1px}
