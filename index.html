@@ -846,6 +846,75 @@
   .travel-panel .quiz-row .look b{color:var(--blue-deep)}
   .detail-body .plan-rows{padding:2px 2px 6px}
   .detail-body .note{margin-top:12px}
+
+  /* ---------- 快速看：矩陣圖卡（米白底、大勾、字量極少） ---------- */
+  .hero-link-quick{background:#fff;border-color:#fff;color:var(--blue-deep);font-weight:900}
+  .hero-link-quick:active{background:var(--sky)}
+  .quick-backdrop{align-items:stretch}
+  .quick-sheet{max-width:none;max-height:none;height:100dvh;border-radius:0;background:#fbf7ee;padding:18px 16px calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .quick-inner{max-width:880px;margin:0 auto}
+  .quick-head{display:flex;align-items:flex-start;gap:12px}
+  .quick-kicker{font-size:14px;font-weight:900;color:var(--blue)}
+  .quick-head h3{font-size:27px;font-weight:900;line-height:1.3;margin-top:2px}
+  .quick-close{background:#fff;border:1.5px solid var(--line)}
+  .quick-sub{color:var(--ink-soft);font-size:15px;font-weight:700;margin:8px 0 16px}
+  .quick-table-wrap{background:#fff;border:1.5px solid #eadfc8;border-radius:18px;overflow:hidden}
+  .quick-table{width:100%;border-collapse:collapse;table-layout:fixed}
+  .quick-table th,.quick-table td{padding:10px 4px;text-align:center;vertical-align:middle;border-top:1px solid #f0e7d3}
+  .quick-table thead th{border-top:none}
+  .quick-table .q-rowname{text-align:left;font-weight:900;font-size:14.5px;line-height:1.35;padding-left:12px;padding-right:6px;color:var(--ink)}
+  .quick-table .q-rowname small{display:block;font-weight:700;font-size:11.5px;color:var(--ink-soft);margin-top:1px}
+  .quick-table .q-rowname .q-code{color:var(--blue);font-weight:900}
+  .quick-table tbody tr:nth-child(even) td{background:#fffdf7}
+  .q-group{color:#fff;font-size:16px;font-weight:900;padding:9px 4px}
+  .q-group-mine{background:var(--blue)}
+  .q-group-other{background:#0a8a7a}
+  .q-col{font-size:12.5px;font-weight:900;line-height:1.3;color:var(--ink)}
+  .q-col svg{display:block;margin:0 auto 3px;width:22px;height:22px}
+  .q-col-mine{background:var(--sky-2);color:var(--blue-deep)}
+  .q-col-other{background:var(--teal-bg);color:#06705f}
+  .quick-table td.q-mine{background:rgba(11,107,203,.045)}
+  .quick-table td.q-other{background:rgba(10,138,122,.05)}
+  .q-check{font-size:27px;font-weight:900;line-height:1}
+  .q-mine .q-check{color:var(--blue)}
+  .q-other .q-check{color:var(--teal)}
+  .q-amt{font-size:15.5px;font-weight:900;color:var(--blue-deep);line-height:1.25;white-space:nowrap}
+  .q-amt small{display:block;font-size:10.5px;font-weight:700;color:var(--ink-soft)}
+  .quick-foot{color:var(--ink-soft);font-size:14.5px;font-weight:700;text-align:center;margin-top:16px}
+  .quick-med-say{background:#fff;border:1.5px solid #eadfc8;border-radius:18px;padding:16px;margin-bottom:12px}
+  .quick-med-say p{font-size:19px;font-weight:900;line-height:1.55}
+  .quick-med-say .hl-num{font-size:19px}
+  .quick-med-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+  .quick-med-cell{background:var(--sky-2);border-radius:14px;padding:12px 8px;text-align:center}
+  .quick-med-cell .k{font-size:14px;font-weight:900;color:var(--ink-soft)}
+  .quick-med-cell .num{font-size:36px;font-weight:900;color:var(--blue-deep);line-height:1.25}
+  .quick-med-cell .of{font-size:12.5px;font-weight:700;color:var(--ink-soft)}
+  .quick-med-note{font-size:13px;font-weight:700;color:var(--ink-soft);margin-top:10px;text-align:center}
+  .q-plan-head{background:var(--blue-deep);color:#fff;font-size:12px;font-weight:900;line-height:1.35;padding:11px 2px}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  /* 快速看矩陣在手機也要保持一張表，不套用一般表格的堆疊版 */
+  @media(max-width:639px){
+    .quick-table{display:table;width:100%}
+    .quick-table thead{display:table-header-group}
+    .quick-table tbody{display:table-row-group}
+    .quick-table tr{display:table-row;padding:0;border-top:none}
+    .quick-table th,.quick-table td{display:table-cell;width:auto;padding:9px 3px;border-top:1px solid #f0e7d3}
+    .quick-table thead th{border-top:none}
+    .quick-table td::before{display:none;content:none}
+    .quick-table .q-rowname{padding-left:11px;padding-right:5px}
+  }
+  @media(min-width:760px){
+    .quick-sheet{padding:34px 28px calc(40px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .quick-head h3{font-size:36px}
+    .quick-table th,.quick-table td{padding:14px 8px}
+    .quick-table .q-rowname{font-size:17px;padding-left:18px}
+    .q-col{font-size:15px}
+    .q-check{font-size:32px}
+    .q-amt{font-size:21px}
+    .q-plan-head{font-size:15px}
+    .quick-med-say p{font-size:23px}
+    .quick-med-cell .num{font-size:44px}
+  }
 </style>
 </head>
 <body>
@@ -884,6 +953,7 @@
       <h1>車險，我們<span class="hl">一種一種看</span></h1>
       <p>五大類、23 種險，點卡看說明，想要的勾進清單傳給我。</p>
       <div class="hero-links">
+        <button type="button" class="hero-link hero-link-quick" id="carQuickBtn" aria-haspopup="dialog">快速看</button>
         <button type="button" class="hero-link" id="knowBtn" aria-haspopup="dialog">買之前先知道</button>
         <button type="button" class="hero-link" id="claimBtn" aria-haspopup="dialog">出險了怎麼辦</button>
       </div>
@@ -933,6 +1003,7 @@
       <h1>旅平險，我們<span class="hl">一張一張看</span></h1>
       <p>主約只賠意外，在國外生病看海外突發疾病。點卡看說明，想要的勾進清單傳給我。</p>
       <div class="hero-links">
+        <button type="button" class="hero-link hero-link-quick" id="travelQuickBtn" aria-haspopup="dialog">快速看</button>
         <button type="button" class="hero-link" id="travelKnowBtn" aria-haspopup="dialog">買之前先知道</button>
         <button type="button" class="hero-link" id="travelClaimBtn" aria-haspopup="dialog">出事了怎麼辦</button>
       </div>
@@ -952,6 +1023,71 @@
   勾選清單 <span class="count" id="fabCount">0</span>
 </button>
 
+<div class="sheet-backdrop quick-backdrop" id="carQuickBackdrop" hidden>
+  <div class="sheet quick-sheet" role="dialog" aria-modal="true" aria-labelledby="carQuickTitle">
+    <div class="quick-inner">
+      <div class="sheet-head quick-head">
+        <div><div class="quick-kicker">車險・快速看</div><h3 id="carQuickTitle">誰有保障，一眼看完</h3></div>
+        <button type="button" class="sheet-close quick-close" id="carQuickClose" aria-label="關閉">✕</button>
+      </div>
+      <p class="quick-sub">有勾，就是這一項賠得到。</p>
+      <div class="quick-table-wrap">
+        <table class="quick-table">
+          <colgroup><col style="width:26%"><col style="width:12.33%"><col style="width:12.33%"><col style="width:12.33%"><col style="width:12.33%"><col style="width:12.34%"><col style="width:12.34%"></colgroup>
+          <thead>
+            <tr><th scope="col" aria-label="險種"></th><th scope="colgroup" colspan="3" class="q-group q-group-mine">我方</th><th scope="colgroup" colspan="3" class="q-group q-group-other">對方</th></tr>
+            <tr><th scope="col" class="q-col">險種</th><th scope="col" class="q-col q-col-mine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="7" r="3.4"/><path d="M5 20c1-4.2 3.8-6.2 7-6.2s6 2 7 6.2"/></svg>駕駛</th><th scope="col" class="q-col q-col-mine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3"/><path d="M3.5 19.5c.8-3.6 2.9-5.4 5.5-5.4s4.7 1.8 5.5 5.4"/><circle cx="16.5" cy="9" r="2.5"/><path d="M15.5 14.3c2.4.2 4.2 1.9 5 5.2"/></svg>乘客</th><th scope="col" class="q-col q-col-mine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 15.5 6.3 9h11.4l1.8 6.5"/><path d="M3.5 15.5h17V19h-2.2M3.5 19h2.2"/><circle cx="7.5" cy="19" r="1.7"/><circle cx="16.5" cy="19" r="1.7"/><path d="M9.2 19h5.6"/></svg>我的車</th><th scope="col" class="q-col q-col-other"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3"/><path d="M3.5 19.5c.8-3.6 2.9-5.4 5.5-5.4s4.7 1.8 5.5 5.4"/><circle cx="16.5" cy="9" r="2.5"/><path d="M15.5 14.3c2.4.2 4.2 1.9 5 5.2"/></svg>駕駛乘客</th><th scope="col" class="q-col q-col-other"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 15.5 6.3 9h11.4l1.8 6.5"/><path d="M3.5 15.5h17V19h-2.2M3.5 19h2.2"/><circle cx="7.5" cy="19" r="1.7"/><circle cx="16.5" cy="19" r="1.7"/><path d="M9.2 19h5.6"/></svg>車財物</th><th scope="col" class="q-col q-col-other"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="13" cy="4.8" r="2.4"/><path d="M12.5 8 10 12.5l2.8 2.6.7 5.4M10 12.5l-3 2.4M12.5 8l3 2.2 2.6.6M12.8 15.1l-3.6 2.2-1.4 3.7"/></svg>路人</th></tr>
+          </thead>
+          <tbody>
+          <tr><th scope="row" class="q-rowname">強制險</th><td class="q-mine"><span class="sr-only">不賠</span></td><td class="q-mine"><span class="q-check" aria-hidden="true">✓</span><span class="sr-only">有賠</span></td><td class="q-mine"><span class="sr-only">不賠</span></td><td class="q-other"><span class="q-check" aria-hidden="true">✓</span><span class="sr-only">有賠</span></td><td class="q-other"><span class="sr-only">不賠</span></td><td class="q-other"><span class="q-check" aria-hidden="true">✓</span><span class="sr-only">有賠</span></td></tr>
+          <tr><th scope="row" class="q-rowname">駕駛人傷害</th><td class="q-mine"><span class="q-check" aria-hidden="true">✓</span><span class="sr-only">有賠</span></td><td class="q-mine"><span class="sr-only">不賠</span></td><td class="q-mine"><span class="sr-only">不賠</span></td><td class="q-other"><span class="sr-only">不賠</span></td><td class="q-other"><span class="sr-only">不賠</span></td><td class="q-other"><span class="sr-only">不賠</span></td></tr>
+          <tr><th scope="row" class="q-rowname">乘客傷害</th><td class="q-mine"><span class="sr-only">不賠</span></td><td class="q-mine"><span class="q-check" aria-hidden="true">✓</span><span class="sr-only">有賠</span></td><td class="q-mine"><span class="sr-only">不賠</span></td><td class="q-other"><span class="sr-only">不賠</span></td><td class="q-other"><span class="sr-only">不賠</span></td><td class="q-other"><span class="sr-only">不賠</span></td></tr>
+          <tr><th scope="row" class="q-rowname">第三人傷害</th><td class="q-mine"><span class="sr-only">不賠</span></td><td class="q-mine"><span class="sr-only">不賠</span></td><td class="q-mine"><span class="sr-only">不賠</span></td><td class="q-other"><span class="q-check" aria-hidden="true">✓</span><span class="sr-only">有賠</span></td><td class="q-other"><span class="sr-only">不賠</span></td><td class="q-other"><span class="q-check" aria-hidden="true">✓</span><span class="sr-only">有賠</span></td></tr>
+          <tr><th scope="row" class="q-rowname">第三人財損</th><td class="q-mine"><span class="sr-only">不賠</span></td><td class="q-mine"><span class="sr-only">不賠</span></td><td class="q-mine"><span class="sr-only">不賠</span></td><td class="q-other"><span class="sr-only">不賠</span></td><td class="q-other"><span class="q-check" aria-hidden="true">✓</span><span class="sr-only">有賠</span></td><td class="q-other"><span class="sr-only">不賠</span></td></tr>
+          <tr><th scope="row" class="q-rowname">超額責任<small>接在第三人後面</small></th><td class="q-mine"><span class="sr-only">不賠</span></td><td class="q-mine"><span class="sr-only">不賠</span></td><td class="q-mine"><span class="sr-only">不賠</span></td><td class="q-other"><span class="q-check" aria-hidden="true">✓</span><span class="sr-only">有賠</span></td><td class="q-other"><span class="q-check" aria-hidden="true">✓</span><span class="sr-only">有賠</span></td><td class="q-other"><span class="q-check" aria-hidden="true">✓</span><span class="sr-only">有賠</span></td></tr>
+          <tr><th scope="row" class="q-rowname">車體險乙式</th><td class="q-mine"><span class="sr-only">不賠</span></td><td class="q-mine"><span class="sr-only">不賠</span></td><td class="q-mine"><span class="q-check" aria-hidden="true">✓</span><span class="sr-only">有賠</span></td><td class="q-other"><span class="sr-only">不賠</span></td><td class="q-other"><span class="sr-only">不賠</span></td><td class="q-other"><span class="sr-only">不賠</span></td></tr>
+          <tr><th scope="row" class="q-rowname">竊盜險</th><td class="q-mine"><span class="sr-only">不賠</span></td><td class="q-mine"><span class="sr-only">不賠</span></td><td class="q-mine"><span class="q-check" aria-hidden="true">✓</span><span class="sr-only">有賠</span></td><td class="q-other"><span class="sr-only">不賠</span></td><td class="q-other"><span class="sr-only">不賠</span></td><td class="q-other"><span class="sr-only">不賠</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="quick-foot">想看金額和細節，關掉點卡片。</p>
+    </div>
+  </div>
+</div>
+<div class="sheet-backdrop quick-backdrop" id="travelQuickBackdrop" hidden>
+  <div class="sheet quick-sheet" role="dialog" aria-modal="true" aria-labelledby="travelQuickTitle">
+    <div class="quick-inner">
+      <div class="sheet-head quick-head">
+        <div><div class="quick-kicker">旅平險・快速看</div><h3 id="travelQuickTitle">方案差在哪，一眼看完</h3></div>
+        <button type="button" class="sheet-close quick-close" id="travelQuickClose" aria-label="關閉">✕</button>
+      </div>
+      <p class="quick-sub">先看生病怎麼賠，再挑方案。</p>
+      <div class="quick-med-say">
+        <p>主約只賠意外，<br>生病看<span class="hl-num">海外突發疾病</span>。</p>
+        <div class="quick-med-grid">
+          <div class="quick-med-cell"><div class="k">門診</div><div class="num">0.5%</div><div class="of">住院額度的</div></div>
+          <div class="quick-med-cell"><div class="k">急診</div><div class="num">1%</div><div class="of">住院額度的</div></div>
+        </div>
+        <p class="quick-med-note">同一種病的總額，不是每次。</p>
+      </div>
+      <div class="quick-table-wrap">
+        <table class="quick-table">
+          <colgroup><col style="width:24%"><col style="width:15.2%"><col style="width:15.2%"><col style="width:15.2%"><col style="width:15.2%"><col style="width:15.2%"></colgroup>
+          <thead>
+            <tr><th scope="col" class="q-plan-head">方案</th><th scope="col" class="q-plan-head">急難救助</th><th scope="col" class="q-plan-head">旅程取消變更</th><th scope="col" class="q-plan-head">班機延誤</th><th scope="col" class="q-plan-head">行李延誤遺失</th><th scope="col" class="q-plan-head">第三人責任</th></tr>
+          </thead>
+          <tbody>
+          <tr><th scope="row" class="q-rowname">雙重守護 <span class="q-code">Z9</span></th><td><span class="q-amt">500 萬</span></td><td><span class="q-amt">各 15 萬</span></td><td><span class="q-amt">6,000</span></td><td><span class="q-amt">6,000</span></td><td><span class="q-amt">120 萬<small>財損 30 萬</small></span></td></tr>
+          <tr><th scope="row" class="q-rowname">豪華定額 <span class="q-code">U3</span></th><td><span class="q-amt">300 萬</span></td><td><span class="q-amt">各 12 萬</span></td><td><span class="q-amt">6,000</span></td><td><span class="q-amt">6,000</span></td><td><span class="q-amt">120 萬<small>財損 30 萬</small></span></td></tr>
+          <tr><th scope="row" class="q-rowname">小三通 <span class="q-code">U7</span><small>限離島兩岸通航</small></th><td><span class="q-amt">300 萬</span></td><td><span class="q-amt">各 6 萬</span></td><td><span class="q-amt">3,000</span></td><td><span class="q-amt">3,000</span></td><td><span class="q-amt">120 萬<small>財損 30 萬</small></span></td></tr>
+          <tr><th scope="row" class="q-rowname">保障型 <span class="q-code">Y1</span><small>沒有不便險</small></th><td><span class="q-amt">150 萬</span></td><td><span class="sr-only">沒有</span></td><td><span class="sr-only">沒有</span></td><td><span class="sr-only">沒有</span></td><td><span class="q-amt">90 萬<small>財損 10 萬</small></span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="quick-foot">國內旅遊看 V2／W2 卡片。</p>
+    </div>
+  </div>
+</div>
 <div class="sheet-backdrop" id="sheetBackdrop" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
     <div class="sheet-head">
@@ -1354,6 +1490,8 @@
   }
   wireCarPanel("knowBtn", "knowBackdrop", "knowClose");
   wireCarPanel("claimBtn", "claimBackdrop", "claimClose");
+  wireCarPanel("carQuickBtn", "carQuickBackdrop", "carQuickClose");
+  wireCarPanel("travelQuickBtn", "travelQuickBackdrop", "travelQuickClose");
 
   /* ---------- 旅平險卡片明細＋面板 ---------- */
   wireCarPanel("travelKnowBtn", "travelKnowBackdrop", "travelKnowClose");
